@@ -948,6 +948,13 @@ a.tag:hover {
     white-space: nowrap;
 }
 
+@media (max-width: 480px) {
+    .price-table th,
+    .price-table td {
+        padding-inline: 0.5rem;
+    }
+}
+
 /* --- Footer --------------------------------------------------------------- */
 
 footer {
