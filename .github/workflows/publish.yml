@@ -4,8 +4,6 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  # Called every day by refresh-videos.yml.
-  workflow_call:
 
 # Only one deploy at a time; do not cancel in-flight runs.
 concurrency:
@@ -36,9 +34,6 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
-
-      - name: Refresh YouTube playlist data
-        run: npm run videos
 
       - name: Build site
         run: npm run build

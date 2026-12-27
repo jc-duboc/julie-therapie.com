@@ -30,7 +30,7 @@ L'aperçu s'ouvre sur <http://localhost:4444> et se met à jour à chaque sauveg
 | Pour changer | Ouvrir |
 | --- | --- |
 | Le texte d'une page | `src/content/pages/fr/`, `en/` ou `es/` |
-| Un tarif, une durée, le téléphone, l'email, les horaires | `src/data/practice.ts` |
+| Un tarif, une durée, le téléphone, l'email, l'adresse, les horaires | `src/data/practice.ts` |
 | Le menu, le pied de page, le bandeau « en construction » | `src/i18n/ui.ts` |
 | La liste des livres | `src/data/books.ts` |
 | Le titre ou l'ordre des playlists YouTube | `src/data/playlists.yml`, puis `npm run videos` |
@@ -64,16 +64,21 @@ Le début ou la fin peuvent être omis. Le lecteur du site s'arrête à la fin i
 
 ## Publier
 
-Tout changement envoyé sur la branche `main` est mis en ligne automatiquement. Avant d'envoyer, vérifier que le site se construit :
+Tout changement envoyé sur la branche `main` est mis en ligne automatiquement. Avant d'envoyer, mettre à jour la liste des vidéos et vérifier que le site se construit :
 
 ```bash
+npm run videos
 npm run build
 git add -A
-git commit -m "Mise à jour des tarifs"
+git commit -m "Mise à jour des tarifs et des vidéos"
 git push
 ```
 
-L'onglet Actions du dépôt GitHub montre l'avancement. La page Vidéos est aussi rafraîchie chaque nuit.
+L'onglet Actions du dépôt GitHub montre l'avancement.
+
+### Après l'ajout d'une vidéo sur YouTube
+
+Le site ne surveille pas la chaîne. Pour y faire apparaître une nouvelle vidéo, publier le site comme ci-dessus : `npm run videos` récupère la liste, les titres et les vignettes. La vidéo doit être dans une playlist publique de la chaîne.
 
 ## En cas de problème
 
@@ -82,8 +87,7 @@ L'onglet Actions du dépôt GitHub montre l'avancement. La page Vidéos est auss
 | `Outdated translation` | Reporter la modification en anglais et en espagnol, puis lancer la commande affichée. |
 | `npm: command not found` | Installer Node.js, puis rouvrir le terminal. |
 | Le site n'est pas publié après un `git push` | Onglet Actions : ouvrir le run en rouge. S'il n'y a aucun run, réactiver « Build and Publish » dans cet onglet. |
-| Les nouvelles vidéos n'apparaissent plus | GitHub suspend la mise à jour quotidienne après 60 jours sans modification du dépôt : onglet Actions, « Refresh Videos », « Enable workflow ». |
-| Une nouvelle vidéo manque ou disparaît par moments | YouTube refuse parfois les demandes de GitHub (avertissement dans le run). Lancer `npm run videos` sur l'ordinateur, puis publier `src/data/videos.json` et `public/res/img/videos/`. |
+| `npm run videos` affiche des lignes `!` | YouTube a refusé une demande. Le site garde les vidéos déjà connues ; réessayer plus tard. |
 | Le domaine ne répond pas | Vérifier les DNS chez Namecheap et le champ « Custom domain » dans les réglages Pages du dépôt. |
 
 ## Licence

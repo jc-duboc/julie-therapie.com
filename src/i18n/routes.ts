@@ -15,6 +15,7 @@ const slugs = {
     books: { fr: "ressources/livres", en: "resources/books", es: "recursos/libros" },
     videos: { fr: "ressources/videos", en: "resources/videos", es: "recursos/videos" },
     tools: { fr: "ressources/outils", en: "resources/tools", es: "recursos/herramientas" },
+    legal: { fr: "mentions-legales", en: "legal-notice", es: "aviso-legal" },
 } satisfies Record<string, Localized>;
 
 export type PageId = keyof typeof slugs;

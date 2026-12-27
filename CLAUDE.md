@@ -80,12 +80,16 @@ Choix de traduction à conserver :
 - Horaires suivis de « heure française » en EN et ES, numéros d'urgence signalés comme français.
 - Livres et vidéos : préciser en EN et ES qu'ils sont en français.
 
+## Mentions légales
+
+`legal.mdx` décrit ce que le site fait des données. Le mettre à jour (dans les trois langues) si le site ajoute un formulaire, un service tiers, un cookie ou un nouveau canal de contact, ou si l'adresse ou l'hébergeur change. L'adresse et le numéro SIREN viennent du registre public des entreprises.
+
 ## Où modifier quoi
 
 | Élément | Fichier |
 |---|---|
 | Textes des pages | `src/content/pages/{fr,en,es}/*.mdx` |
-| Tarifs, durées, téléphone, email, horaires d'ouverture | `src/data/practice.ts` (et `public/llms.txt`) |
+| Tarifs, durées, téléphone, email, horaires, adresse, SIREN | `src/data/practice.ts` (et `public/llms.txt`) |
 | Menu, pied de page, bandeau « en construction », libellés | `src/i18n/ui.ts` |
 | Adresses des pages | `src/i18n/routes.ts` |
 | Livres | `src/data/books.ts` |
@@ -111,10 +115,9 @@ Ajouter une page : l'ajouter dans `slugs` (`routes.ts`), créer les trois fichie
 - **Table de routes maison** (`src/i18n/routes.ts`) plutôt que l'option `i18n` d'Astro : les adresses sont traduites (`/consultations/`, `/en/sessions-and-fees/`), ce que l'option d'Astro ne sait pas faire. Une seule route (`src/pages/[...path].astro`) produit toutes les pages.
 - **Sitemap maison** : `@astrojs/sitemap` ne sait pas relier entre elles des pages dont l'adresse est traduite.
 - **Schema.org** : `LocalBusiness` et `Person`. Le type `Psychologist` n'existe pas dans schema.org.
-- **`src/data/videos.json` et `public/res/img/videos/` restent dans Git** même s'ils sont générés : YouTube répond souvent 404 aux serveurs de GitHub, et le script reprend alors les données connues, avec un avertissement. Les mises à jour nocturnes ne sont pas enregistrées dans Git : après un refus de YouTube, une vidéo récente peut disparaître jusqu'à la mise à jour suivante. Pour ajouter une vidéo de façon sûre : lancer `npm run videos` en local et envoyer le résultat.
+- **Les vidéos sont mises à jour sur l'ordinateur, avant chaque publication**, et `src/data/videos.json` et `public/res/img/videos/` sont dans Git. Pas de mise à jour automatique par GitHub Actions : YouTube refuse parfois les demandes venant des serveurs de GitHub, GitHub désactive un workflow programmé après 60 jours sans activité dans le dépôt, et la chaîne publie rarement. Si YouTube refuse une demande, le script garde les vidéos connues et affiche une ligne `!`.
 - **Découverte automatique des playlists** par lecture de la page de la chaîne, sans l'API YouTube (choix assumé, fragile). En cas de panne, ajouter la playlist dans `playlists.yml`.
 - **Extraits vidéo** : le lecteur YouTube respecte le début et la fin, mais le lien vers YouTube ne peut fixer que le début. Un visiteur peut toujours dépasser la fin avec la barre de lecture.
-- **Deux workflows** : `publish.yml` (push) et `refresh-videos.yml` (tous les jours à 04:17 UTC). GitHub désactive un workflow programmé après 60 jours sans activité dans le dépôt. Séparés, seul le second est désactivé et un push publie toujours. Pour le réactiver : `gh workflow enable refresh-videos.yml`.
 
 Pièges :
 
@@ -197,12 +200,13 @@ Puis `npm ci` dans le dossier du projet.
 2. Toujours effectuer un `git pull` en début de session/chat, puis `npm ci` si `package-lock.json` a changé.
 3. Toujours lancer `npm run dev` en arrière-plan et donner l'URL locale (`http://localhost:4444`) pour que l'utilisateur voie le rendu des changements effectués en temps réel.
 4. Si les instructions sont claires, faire les modifications demandées sans demander confirmation, dans les trois langues.
+5. Si l'utilisateur dit avoir ajouté une vidéo sur YouTube, lancer `npm run videos` et proposer de publier.
 
 ### Publication (à la demande de l'utilisateur, sans confirmation supplémentaire)
 
 Quand l'utilisateur demande de **publier / synchroniser / mettre à jour / envoyer en ligne** le site (peu importe les mots exacts : « publie », « synchronise », « envoie en ligne », « mets à jour le site », « pousse »...), exécuter d'une traite, **sans redemander confirmation** :
 
-1. `npm run build`, et corriger ce qui échoue.
+1. `npm run videos` (récupère les nouvelles vidéos de la chaîne), puis `npm run build`, et corriger ce qui échoue. Une ligne `!` de `npm run videos` n'empêche pas de publier.
 2. `git status` puis `git add <fichiers>`
 3. `git commit -m "..."` avec un message descriptif, sans co-author Claude (c'est un site professionnel maintenu par une seule personne, pas un projet collaboratif).
 4. `git push`.

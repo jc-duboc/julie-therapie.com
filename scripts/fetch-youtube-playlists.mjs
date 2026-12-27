@@ -8,7 +8,8 @@
  *   3. Fetch the RSS feed of each kept playlist and write everything to src/data/videos.json.
  *   4. Download the thumbnails to public/res/img/videos/, so that visitors send no request to Google.
  *
- * Whatever YouTube refuses to serve is taken from the existing videos.json: keep that file in Git.
+ * Run it on a personal computer before publishing (npm run videos), then commit the result: YouTube
+ * sometimes refuses requests from servers such as GitHub's. Whatever it refuses is taken from the existing videos.json.
  *
  * Knobs (env vars):
  *   YT_CHANNEL_ID       Override the channel ID (default: Julie's channel)
@@ -37,8 +38,7 @@ const FEED_URL = (pid) => `https://www.youtube.com/feeds/videos.xml?playlist_id=
 const CHANNEL_URL = (cid) => `https://www.youtube.com/channel/${cid}/playlists`;
 
 // Consent + locale cookies that make YouTube serve the public HTML instead of
-// redirecting to the EU consent wall. Picked so the fetch works from EU
-// runners too.
+// redirecting to the EU consent wall.
 const CHANNEL_FETCH_HEADERS = {
     "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36",
     "Accept-Language": "fr-FR,fr;q=0.9,en;q=0.8",
@@ -46,8 +46,7 @@ const CHANNEL_FETCH_HEADERS = {
 };
 
 const log = (...m) => console.error(...m);
-// GitHub Actions shows lines that start with ::warning:: on the page of the run.
-const warn = (message) => log(`${process.env.GITHUB_ACTIONS ? "::warning::" : "! "}${message}`);
+const warn = (message) => log(`! ${message}`);
 
 // ---------------------------------------------------------------------------
 // Channel scraping
@@ -152,11 +151,9 @@ function uniqueSlug(base, used) {
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-// YouTube intermittently answers HTTP 404 on feeds/videos.xml to datacenter IPs
-// (GitHub Actions / Azure runners) even for public playlists, despite the
-// Mozilla UA + consent cookies that already let channel scraping through. Retry
-// a few times with backoff to ride out transient blocks; a persistent block is
-// handled by the caller falling back to the videos already in videos.json.
+// YouTube sometimes answers HTTP 404 on feeds/videos.xml even for public playlists.
+// Retry a few times with backoff; after that, the caller falls back to the videos
+// already in videos.json.
 const FEED_RETRIES = 3;
 
 async function fetchFeed(playlistId) {

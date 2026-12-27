@@ -15,7 +15,7 @@ const text = ui[locale].footer;
 <footer>
     <p>
         <span>© 2026 {practice.name}</span>
-        <a href={`${pageUrl("about", locale)}#${text.legalAnchor}`}>{text.legal}</a>
+        <a href={pageUrl("legal", locale)}>{text.legal}</a>
     </p>
     <p><span>{text.practice}</span><span>{text.place}</span></p>
     <p class="footer-icons">

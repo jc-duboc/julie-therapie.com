@@ -26,7 +26,6 @@ const fr = {
     },
     footer: {
         legal: "Mentions légales",
-        legalAnchor: "mentions-légales",
         practice: "Cabinet de psychothérapie",
         place: "Haute-Normandie · Téléconsultation",
     },
@@ -69,7 +68,6 @@ const en: typeof fr = {
     },
     footer: {
         legal: "Legal notice",
-        legalAnchor: "legal-notice",
         practice: "Psychotherapy practice",
         place: "Upper Normandy, France · Online sessions",
     },
@@ -112,7 +110,6 @@ const es: typeof fr = {
     },
     footer: {
         legal: "Aviso legal",
-        legalAnchor: "aviso-legal",
         practice: "Consulta de psicoterapia",
         place: "Alta Normandía, Francia · Consulta en línea",
     },

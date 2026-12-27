@@ -4,7 +4,13 @@ import type { Locale, Localized } from "../i18n/routes";
 export const practice = {
     name: "Julie-Christine Duboc",
     siteName: "Julie Thérapie",
+    // Company number, establishment number and address: https://annuaire-entreprises.data.gouv.fr/entreprise/414020172
+    siren: "414 020 172",
+    siret: "414 020 172 00063",
+    // The public register lists this number for both titles, psychologue and psychothérapeute: https://annuaire.esante.gouv.fr
+    // It replaced the ADELI number in 2024.
     rpps: "10009226225",
+    address: { street: "4 route de la Haye-le-Comte, Pavillon 3", postalCode: "27400", city: "Louviers" },
     phone: { national: "07 69 97 05 80", international: "+33 7 69 97 05 80", dial: "+33769970580" },
     email: "juliechristineduboc@gmail.com",
     linkedin: "https://www.linkedin.com/in/julie-christine-duboc-9b894a328/",

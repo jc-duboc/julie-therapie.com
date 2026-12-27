@@ -1,0 +1,59 @@
+---
+title: "Mentions légales"
+subtitle: "Éditrice, hébergeur et données personnelles"
+description: "Mentions légales du site de Julie-Christine Duboc, psychologue clinicienne : identité de l'éditrice, hébergeur, traitement des données personnelles et droits des visiteurs."
+---
+
+import { practice } from "../../../data/practice";
+
+## Éditrice du site
+
+**Julie-Christine Duboc, EI** (entrepreneur individuel)<br />
+{practice.address.street}, {practice.address.postalCode} {practice.address.city}<br />
+Téléphone : {practice.phone.national}<br />
+Email : <a href={`mailto:${practice.email}`}>{practice.email}</a>
+
+- **SIREN :** {practice.siren} (Registre national des entreprises)
+- **SIRET :** {practice.siret}
+- **RPPS :** {practice.rpps} (Répertoire partagé des professionnels intervenant dans le système de santé)
+- **Titres professionnels :** psychologue (article 44 de la loi n° 85-772 du 25 juillet 1985) et psychothérapeute (article 52 de la loi n° 2004-806 du 9 août 2004), titres obtenus en France et inscrits au RPPS
+- **Directrice de la publication :** Julie-Christine Duboc
+
+## Hébergement
+
+GitHub, Inc. (service GitHub Pages)<br />
+88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis<br />
+Téléphone : +1 877 448 4820
+
+## Données personnelles
+
+### Quand vous visitez le site
+
+Ce site n'a ni formulaire, ni compte utilisateur. Il ne dépose lui-même aucun cookie ni traceur.
+
+GitHub, l'hébergeur, enregistre l'adresse IP des visiteurs pour assurer la sécurité de son service (intérêt légitime, article 6.1.f du RGPD). Ces données peuvent être traitées aux États-Unis. Le détail figure dans la [déclaration de confidentialité de GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) (en anglais).
+
+Les vidéos sont hébergées par YouTube (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irlande). Le lecteur ne se charge que si vous lancez une vidéo : Google reçoit alors votre adresse IP et peut enregistrer des cookies ou d'autres informations sur votre appareil. Les liens vers YouTube ouvrent le site de YouTube, qui applique ses propres règles.
+
+### Quand vous me contactez
+
+Je suis responsable du traitement des données que vous me confiez.
+
+- **Données concernées :** vos coordonnées, le contenu de vos messages et, si un suivi commence, les informations nécessaires à ce suivi, y compris des informations de santé.
+- **Données nécessaires :** j'ai besoin de vos coordonnées pour vous répondre. Il n'est pas nécessaire de donner des informations de santé dans un premier message.
+- **Utilisation :** vous répondre, organiser les séances, assurer le suivi et tenir ma comptabilité.
+- **Bases légales :** les démarches faites à votre demande avant un suivi, puis le contrat de suivi (article 6.1.b du RGPD), et mes obligations comptables (article 6.1.c). Les informations de santé sont traitées pour votre prise en charge, sous secret professionnel (article 9.2.h).
+- **Destinataires :** je suis seule à lire vos messages et à assurer votre suivi. Certaines données passent par des prestataires : messagerie, opérateur téléphonique, outil de visioconférence, banque et, le cas échéant, comptable. L'administration peut aussi y avoir accès quand la loi l'exige. Vos données ne sont jamais vendues.
+- **Durée :** le temps de répondre à votre demande. Si un suivi commence, vos données sont conservées pendant ce suivi, puis pendant la durée exigée par mes obligations professionnelles et comptables.
+
+Les messages écrits passent par le service que vous choisissez : votre opérateur pour les SMS, Gmail (Google) pour l'email, WhatsApp ou Messenger (Meta). Google et Meta peuvent traiter des données aux États-Unis. Leurs sociétés américaines adhèrent au [cadre de protection des données UE-États-Unis](https://www.dataprivacyframework.gov/list) (<span lang="en">Data Privacy Framework</span>), reconnu par la Commission européenne. Pour parler de votre santé, préférez le téléphone ou la séance.
+
+### Vos droits
+
+Vous pouvez demander l'accès à vos données et leur rectification. Lorsque les conditions légales sont réunies, vous pouvez aussi demander leur effacement, la limitation de leur traitement ou leur portabilité, et vous opposer à leur traitement. Vous pouvez enfin donner des directives sur le sort de vos données après votre décès (article 85 de la loi Informatique et Libertés). Pour exercer ces droits, écrivez-moi à <a href={`mailto:${practice.email}`}>{practice.email}</a>.
+
+Vous pouvez à tout moment adresser une réclamation à la [CNIL](https://www.cnil.fr/fr/plaintes) (3 place de Fontenoy, TSA 80715, 75334 Paris cedex 07).
+
+## Crédits
+
+Site bâti avec [Astro](https://astro.build). Icônes : [Font Awesome](https://fontawesome.com), licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Code source disponible sur <a href={practice.repository}>GitHub</a>.

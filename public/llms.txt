@@ -25,7 +25,8 @@ du paiement par virement.
 - [Problèmes traités](https://julie-therapie.com/problemes-traites/): catalogue détaillé des difficultés prises en charge (traumas, troubles de l'humeur, anxiété, TCA, neurodéveloppement, couple, enfants/ados, etc.).
 - [Consultations & tarifs](https://julie-therapie.com/consultations/): formats de séance (verbale, psychocorporelle, mixte, couple), durées, tarifs, modalités de paiement.
 - [Prendre rendez-vous](https://julie-therapie.com/prise-de-rdv/): canaux de contact, conditions de réservation, préparation de la première séance, numéros d'urgence.
-- [À propos](https://julie-therapie.com/a-propos/): parcours, formations, diplômes, spécialités, langues, mentions légales.
+- [À propos](https://julie-therapie.com/a-propos/): parcours, formations, diplômes, spécialités, langues.
+- [Mentions légales](https://julie-therapie.com/mentions-legales/): éditrice, hébergeur, données personnelles.
 
 ## Ressources
 
