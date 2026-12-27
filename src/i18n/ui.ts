@@ -30,7 +30,7 @@ const fr = {
         place: "Haute-Normandie · Téléconsultation",
     },
     portraitAlt: "Portrait de Julie-Christine Duboc",
-    contact: { phone: "Téléphone", sms: "SMS", email: "Email", whatsapp: "WhatsApp", messenger: "Messenger" },
+    contact: { phone: "Téléphone", sms: "SMS", email: "Email", whatsapp: "WhatsApp" },
     sessions: { format: "Format", duration: "Durée", price: "Tarif", colon: " :" },
     books: {
         cover: (title: string) => `Couverture du livre ${title}`,
@@ -84,7 +84,7 @@ const en: typeof fr = {
         place: "Upper Normandy, France · Online sessions",
     },
     portraitAlt: "Portrait of Julie-Christine Duboc",
-    contact: { phone: "Phone", sms: "Text message", email: "Email", whatsapp: "WhatsApp", messenger: "Messenger" },
+    contact: { phone: "Phone", sms: "Text message", email: "Email", whatsapp: "WhatsApp" },
     sessions: { format: "Format", duration: "Length", price: "Fee", colon: ":" },
     books: {
         cover: (title) => `Cover of the book ${title}`,
@@ -138,7 +138,7 @@ const es: typeof fr = {
         place: "Alta Normandía, Francia · Consulta en línea",
     },
     portraitAlt: "Retrato de Julie-Christine Duboc",
-    contact: { phone: "Teléfono", sms: "SMS", email: "Correo electrónico", whatsapp: "WhatsApp", messenger: "Messenger" },
+    contact: { phone: "Teléfono", sms: "SMS", email: "Correo electrónico", whatsapp: "WhatsApp" },
     sessions: { format: "Formato", duration: "Duración", price: "Tarifa", colon: ":" },
     books: {
         cover: (title) => `Portada del libro ${title}`,
