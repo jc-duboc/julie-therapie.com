@@ -15,7 +15,6 @@ export const practice = {
     email: "juliechristineduboc@gmail.com",
     linkedin: "https://www.linkedin.com/in/julie-christine-duboc-9b894a328/",
     youtube: "https://www.youtube.com/@juliechristineduboc",
-    facebook: "https://www.facebook.com/juliechristine.duboc",
     instagram: "https://www.instagram.com/juliechristineduboc/",
     repository: "https://github.com/jc-duboc/julie-therapie.com",
     // Change the text and the values below it together: search engines read the values.
