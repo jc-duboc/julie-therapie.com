@@ -100,12 +100,12 @@ Choix de traduction à conserver :
 
 Les tarifs et les horaires apparaissent aussi dans certaines descriptions en tête de page (`description:`) : chercher l'ancienne valeur dans `src/` et `public/llms.txt` après une modification.
 
-Ajouter une page : l'ajouter dans `slugs` (`routes.ts`), créer les trois fichiers `.mdx`, puis l'ajouter au menu (`src/components/Navbar.astro` et `ui.ts`). Lien interne : `<PageLink to="booking">...</PageLink>` ou `<Button to="booking">`, jamais une adresse écrite en dur.
+Ajouter une page : l'ajouter dans `slugs` (`routes.ts`), créer les trois fichiers `.mdx`, puis l'ajouter au menu (`src/components/Navbar.astro` et `ui.ts`). Une page peut être écrite sans être publiée : l'ajouter à `hiddenPages` (`routes.ts`). C'est le cas de la page Outils. Lien interne : `<PageLink to="booking">...</PageLink>` ou `<Button to="booking">`, jamais une adresse écrite en dur.
 
 ## Conventions
 
 - Pas d'emojis dans les pages : utiliser `<Icon name="..." />` (icônes Font Awesome 6, familles solid et brands).
-- Pas de cookies analytiques ni de traceurs. Aucune requête vers un service tiers à l'ouverture d'une page : polices et vignettes sont servies par le site, le lecteur YouTube n'est chargé qu'au clic.
+- Pas de cookies analytiques ni de traceurs. Aucune requête vers un service tiers à l'ouverture d'une page : polices et vignettes sont servies par le site, le lecteur YouTube n'est chargé qu'après l'accord du visiteur.
 - Ne pas inventer de contenu factuel (publications, formations, tarifs). Si l'information manque, écrire « à venir » ou demander.
 - Contenu visiteur dans les trois langues. Documentation interne en français, commentaires de code en anglais.
 
@@ -117,6 +117,7 @@ Ajouter une page : l'ajouter dans `slugs` (`routes.ts`), créer les trois fichie
 - **Schema.org** : `LocalBusiness` et `Person`. Le type `Psychologist` n'existe pas dans schema.org.
 - **Les vidéos sont mises à jour sur l'ordinateur, avant chaque publication**, et `src/data/videos.json` et `public/res/img/videos/` sont dans Git. Pas de mise à jour automatique par GitHub Actions : YouTube refuse parfois les demandes venant des serveurs de GitHub, GitHub désactive un workflow programmé après 60 jours sans activité dans le dépôt, et la chaîne publie rarement. Si YouTube refuse une demande, le script garde les vidéos connues et affiche une ligne `!`.
 - **Découverte automatique des playlists** par lecture de la page de la chaîne, sans l'API YouTube (choix assumé, fragile). En cas de panne, ajouter la playlist dans `playlists.yml`.
+- **Accord avant chaque vidéo YouTube** (`Videos.astro`) : la CNIL demande un consentement avant le dépôt de cookies par le lecteur, même sur `youtube-nocookie.com`. Le choix n'est pas enregistré, donc pas de cookie ni de bandeau, et fermer la vidéo retire l'accord. « Refuser » et « Accepter » doivent garder la même apparence.
 - **Extraits vidéo** : le lecteur YouTube respecte le début et la fin, mais le lien vers YouTube ne peut fixer que le début. Un visiteur peut toujours dépasser la fin avec la barre de lecture.
 
 Pièges :

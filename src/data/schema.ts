@@ -6,7 +6,7 @@ const texts: Record<Locale, { jobTitle: string; description: string; payment: st
     fr: {
         jobTitle: "Psychologue clinicienne",
         description:
-            "Psychologue clinicienne, psychothérapeute, victimologue et sophrologue. Plus de 25 ans d'expérience, spécialisée en psychotraumatologie et traumas sexuels (inceste, viol). Téléconsultation depuis la Haute-Normandie ; présentiel sur demande.",
+            "Psychologue clinicienne, psychothérapeute, victimologue et sophrologue. Plus de 25 ans d'expérience, spécialisée en psychotraumatologie et traumas sexuels (inceste, viol). Téléconsultation depuis la Haute-Normandie ; présentiel possible à Louviers.",
         payment: "Virement bancaire",
         online: "Téléconsultation (international francophone, anglophone, hispanophone)",
         topics: [
@@ -22,7 +22,7 @@ const texts: Record<Locale, { jobTitle: string; description: string; payment: st
     en: {
         jobTitle: "Clinical psychologist (France)",
         description:
-            "Clinical psychologist, psychotherapist, victimologist and sophrologist based in France. More than 25 years of experience, specialised in psychological trauma and sexual trauma (incest, rape). Online sessions from Upper Normandy; in-person sessions on request.",
+            "Clinical psychologist, psychotherapist, victimologist and sophrologist based in France. More than 25 years of experience, specialised in psychological trauma and sexual trauma (incest, rape). Online sessions from Upper Normandy; in-person sessions in Louviers.",
         payment: "Bank transfer",
         online: "Online sessions (French, English and Spanish speakers abroad)",
         topics: [
@@ -38,7 +38,7 @@ const texts: Record<Locale, { jobTitle: string; description: string; payment: st
     es: {
         jobTitle: "Psicóloga clínica (Francia)",
         description:
-            "Psicóloga clínica, psicoterapeuta, victimóloga y sofróloga en Francia. Más de 25 años de experiencia, especializada en psicotraumatología y traumas sexuales (incesto, violación). Consulta en línea desde Alta Normandía; consulta presencial previa petición.",
+            "Psicóloga clínica, psicoterapeuta, victimóloga y sofróloga en Francia. Más de 25 años de experiencia, especializada en psicotraumatología y traumas sexuales (incesto, violación). Consulta en línea desde Alta Normandía; consulta presencial en Louviers.",
         payment: "Transferencia bancaria",
         online: "Consulta en línea (personas de habla francesa, inglesa y española en el extranjero)",
         topics: [
@@ -91,7 +91,14 @@ export function structuredData(locale: Locale, site: URL) {
         priceRange: `${Math.min(...prices)}€ - ${Math.max(...prices)}€`,
         currenciesAccepted: "EUR",
         paymentAccepted: text.payment,
-        address: { "@type": "PostalAddress", addressRegion: "Normandie", addressCountry: "FR" },
+        address: {
+            "@type": "PostalAddress",
+            streetAddress: practice.address.street,
+            postalCode: practice.address.postalCode,
+            addressLocality: practice.address.city,
+            addressRegion: "Normandie",
+            addressCountry: "FR",
+        },
         areaServed: [{ "@type": "Country", name: "France" }, { "@type": "Place", name: text.online }],
         openingHoursSpecification: {
             "@type": "OpeningHoursSpecification",

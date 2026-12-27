@@ -1,0 +1,9 @@
+---
+import { practice } from "../data/practice";
+import { localeOf } from "../i18n/routes";
+
+const { street, postalCode, city } = practice.address;
+const country = { fr: "", en: ", France", es: ", Francia" }[localeOf(Astro.url)];
+---
+
+{`${street}, ${postalCode} ${city}${country}`}

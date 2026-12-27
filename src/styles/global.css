@@ -613,7 +613,7 @@ main > ul:not([class]) {
     flex-direction: column;
 }
 
-.video-card button,
+.video-thumbnail,
 .video-card iframe {
     position: relative;
     display: block;
@@ -631,7 +631,7 @@ main > ul:not([class]) {
     min-height: 200px;
 }
 
-.video-card button:focus-visible {
+.video-thumbnail:focus-visible {
     outline-offset: -3px;
 }
 
@@ -660,7 +660,7 @@ main > ul:not([class]) {
     transition: transform 0.18s ease;
 }
 
-.video-card button:hover .video-play {
+.video-thumbnail:hover .video-play {
     transform: scale(1.08);
 }
 
@@ -686,6 +686,40 @@ main > ul:not([class]) {
     overflow: hidden;
 }
 
+.video-close {
+    margin-top: 0.8rem;
+}
+
+/* `.button` sets a display value, which would show the hidden button. */
+.video-close[hidden] {
+    display: none;
+}
+
+.video-consent {
+    width: min(34rem, calc(100vw - 2rem));
+    padding: 1.5rem;
+    border: 0;
+    border-radius: var(--radius);
+    background-color: var(--cream);
+    color: var(--rich-black);
+    box-shadow: var(--shadow-raised);
+}
+
+.video-consent::backdrop {
+    background-color: rgb(0 7 45 / 60%);
+}
+
+.video-consent h2 {
+    margin-top: 0;
+    font-size: 1.3rem;
+}
+
+.video-consent-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+}
+
 /* --- Buttons and tags ----------------------------------------------------- */
 
 .button {
@@ -695,7 +729,10 @@ main > ul:not([class]) {
     padding: 0.4rem 0.8rem;
     border: 1px solid var(--resolution-blue);
     border-radius: 0.25rem;
+    background-color: transparent;
     color: var(--penn-blue);
+    font: inherit;
+    cursor: pointer;
     text-decoration: none;
     transition: background-color 0.15s ease, color 0.15s ease;
 }

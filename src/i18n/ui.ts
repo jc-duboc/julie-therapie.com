@@ -38,7 +38,19 @@ const fr = {
         link: "Voir le livre",
         linkLabel: (title: string) => `Voir le livre ${title} sur Amazon`,
     },
-    videos: { play: (title: string) => `Lire « ${title} » dans la page` },
+    videos: {
+        play: (title: string) => `Lire « ${title} » dans la page`,
+        close: "Fermer la vidéo",
+        consent: {
+            title: "Lire cette vidéo YouTube ?",
+            purposes:
+                "Cette vidéo est hébergée par YouTube (Google). Si vous acceptez, Google reçoit votre adresse IP et peut enregistrer des cookies sur votre appareil, pour faire fonctionner et sécuriser le lecteur, mesurer l'audience et afficher de la publicité non personnalisée.",
+            choice: "Si vous refusez, la vidéo ne se charge pas et le reste du site fonctionne normalement. Vous pouvez retirer votre accord à tout moment en fermant la vidéo.",
+            policy: "Règles de confidentialité de Google",
+            accept: "Accepter et lire",
+            refuse: "Refuser",
+        },
+    },
     notFound: { title: "Page introuvable", text: "La page que vous cherchez n'existe pas ou a été déplacée.", back: "Retour à l'accueil" },
 };
 
@@ -80,7 +92,19 @@ const en: typeof fr = {
         link: "View the book",
         linkLabel: (title) => `View the book ${title} on Amazon`,
     },
-    videos: { play: (title) => `Play “${title}” on this page` },
+    videos: {
+        play: (title) => `Play “${title}” on this page`,
+        close: "Close the video",
+        consent: {
+            title: "Play this YouTube video?",
+            purposes:
+                "This video is hosted by YouTube (Google). If you accept, Google receives your IP address and may store cookies on your device, to run and secure the player, measure its audience and show non-personalised ads.",
+            choice: "If you refuse, the video does not load and the rest of the website works as usual. You can withdraw your consent at any time by closing the video.",
+            policy: "Google privacy policy",
+            accept: "Accept and play",
+            refuse: "Refuse",
+        },
+    },
     notFound: { title: "Page not found", text: "The page you are looking for does not exist or has been moved.", back: "Back to the home page" },
 };
 
@@ -122,7 +146,19 @@ const es: typeof fr = {
         link: "Ver el libro",
         linkLabel: (title) => `Ver el libro ${title} en Amazon`,
     },
-    videos: { play: (title) => `Reproducir «${title}» en esta página` },
+    videos: {
+        play: (title) => `Reproducir «${title}» en esta página`,
+        close: "Cerrar el vídeo",
+        consent: {
+            title: "¿Reproducir este vídeo de YouTube?",
+            purposes:
+                "Este vídeo está alojado en YouTube (Google). Si acepta, Google recibe su dirección IP y puede guardar cookies en su dispositivo para hacer funcionar y proteger el reproductor, medir la audiencia y mostrar publicidad no personalizada.",
+            choice: "Si lo rechaza, el vídeo no se carga y el resto del sitio web funciona con normalidad. Puede retirar su consentimiento en cualquier momento cerrando el vídeo.",
+            policy: "Política de privacidad de Google",
+            accept: "Aceptar y reproducir",
+            refuse: "Rechazar",
+        },
+    },
     notFound: { title: "Página no encontrada", text: "La página que busca no existe o se ha movido.", back: "Volver al inicio" },
 };
 

@@ -19,10 +19,13 @@ const slugs = {
 } satisfies Record<string, Localized>;
 
 export type PageId = keyof typeof slugs;
-export const pageIds = Object.keys(slugs) as PageId[];
+
+// Pages that are written but not published: they are not built, and a link to one of them stops the build.
+const hiddenPages: PageId[] = ["tools"];
+export const pageIds = (Object.keys(slugs) as PageId[]).filter((id) => !hiddenPages.includes(id));
 
 export function pageUrl(id: PageId, locale: Locale): string {
-    if (!(id in slugs)) throw new Error(`Unknown page "${id}". Known pages: ${pageIds.join(", ")}`);
+    if (!pageIds.includes(id)) throw new Error(`Unknown or hidden page "${id}". Published pages: ${pageIds.join(", ")}`);
     const segments = [locale === defaultLocale ? "" : locale, slugs[id][locale]].filter(Boolean);
     return segments.length ? `/${segments.join("/")}/` : "/";
 }

@@ -1,14 +1,21 @@
 ---
+import { pageIds } from "../i18n/routes";
 import PageLink from "./PageLink.astro";
 
-// Row of labels that lead to the Tools page. An item is a label, or [label, section of the Tools page].
+// Row of labels that lead to the Tools page, or plain labels while that page is hidden (see routes.ts).
+// An item is a label, or [label, section of the Tools page].
 interface Props {
     items: (string | [string, string])[];
 }
 
 const items = Astro.props.items.map((item) => (typeof item === "string" ? [item, undefined] : item));
+const linked = pageIds.includes("tools");
 ---
 
 <ul class="tags">
-    {items.map(([label, hash]) => <li><PageLink to="tools" hash={hash} class="tag">{label}</PageLink></li>)}
+    {
+        items.map(([label, hash]) => (
+            <li>{linked ? <PageLink to="tools" hash={hash} class="tag">{label}</PageLink> : <span class="tag">{label}</span>}</li>
+        ))
+    }
 </ul>

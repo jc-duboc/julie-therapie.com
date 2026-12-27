@@ -1,6 +1,6 @@
 ---
 import { practice } from "../data/practice";
-import { pageUrl, type Locale, type PageId } from "../i18n/routes";
+import { pageIds, pageUrl, type Locale, type PageId } from "../i18n/routes";
 import { ui } from "../i18n/ui";
 import Icon from "./Icon.astro";
 import LanguageSwitcher from "./LanguageSwitcher.astro";
@@ -12,12 +12,13 @@ interface Props {
 
 const { page, locale } = Astro.props;
 const text = ui[locale];
-const resourcePages: { id: PageId; icon: string; label: string }[] = [
+const allResourcePages: { id: PageId; icon: string; label: string }[] = [
     { id: "resources", icon: "list", label: text.nav.allResources },
     { id: "books", icon: "book-open", label: text.nav.books },
     { id: "videos", icon: "video", label: text.nav.videos },
     { id: "tools", icon: "toolbox", label: text.nav.tools },
 ];
+const resourcePages = allResourcePages.filter(({ id }) => pageIds.includes(id));
 const inResources = resourcePages.some(({ id }) => id === page);
 const current = (id: PageId) => (id === page ? "page" : undefined);
 ---

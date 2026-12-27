@@ -18,7 +18,7 @@ const formatDate = new Intl.DateTimeFormat(text.localeTag, { dateStyle: "long", 
             <div class="grid grid-3">
                 {playlist.videos.map((video) => ({ ...video, clip: clipOf(video.id) })).map((video) => (
                     <article class="card video-card">
-                        <button type="button" data-video-id={video.id} data-start={video.clip?.start} data-end={video.clip?.end} aria-label={text.videos.play(video.title)}>
+                        <button type="button" class="video-thumbnail" data-video-id={video.id} data-start={video.clip?.start} data-end={video.clip?.end} aria-label={text.videos.play(video.title)}>
                             {video.thumbnail && <img src={video.thumbnail} alt="" loading="lazy" />}
                             <span class="video-play"><Icon name="play" /></span>
                         </button>
@@ -28,6 +28,7 @@ const formatDate = new Intl.DateTimeFormat(text.localeTag, { dateStyle: "long", 
                             </h3>
                             {video.description && <p class="video-description" lang="fr">{video.description}</p>}
                             <p class="video-date"><time datetime={video.date}>{formatDate.format(new Date(video.date))}</time></p>
+                            <button type="button" class="button button-small video-close" hidden>{text.videos.close}</button>
                         </div>
                     </article>
                 ))}
@@ -36,20 +37,54 @@ const formatDate = new Intl.DateTimeFormat(text.localeTag, { dateStyle: "long", 
     ))
 }
 
+<dialog class="video-consent" aria-labelledby="video-consent-title">
+    <form method="dialog">
+        <h2 id="video-consent-title" tabindex="-1" autofocus>{text.videos.consent.title}</h2>
+        <p>{text.videos.consent.purposes}</p>
+        <p>{text.videos.consent.choice}</p>
+        <p><a href={`https://policies.google.com/privacy?hl=${locale}`} target="_blank" rel="noopener">{text.videos.consent.policy}</a></p>
+        <div class="video-consent-buttons">
+            <button class="button" value="refuse">{text.videos.consent.refuse}</button>
+            <button class="button" value="accept">{text.videos.consent.accept}</button>
+        </div>
+    </form>
+</dialog>
+
 <script>
-    // The YouTube player is loaded only after a click on the thumbnail: no request goes to Google before that.
-    document.querySelectorAll<HTMLButtonElement>("button[data-video-id]").forEach((button) => {
-        button.addEventListener("click", () => {
-            const player = document.createElement("iframe");
-            const { videoId, start, end } = button.dataset;
-            const options = new URLSearchParams({ autoplay: "1", rel: "0", ...(start && { start }), ...(end && { end }) });
-            player.src = `https://www.youtube-nocookie.com/embed/${videoId}?${options}`;
-            player.title = button.getAttribute("aria-label") ?? "YouTube";
-            player.allow = "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share";
-            player.allowFullscreen = true;
-            player.referrerPolicy = "strict-origin-when-cross-origin";
-            button.replaceWith(player);
-            player.focus();
+    // The YouTube player can store cookies, so French law requires consent before it loads: no request goes to Google
+    // until the visitor accepts. The choice covers one video and is not stored. Closing the video withdraws it.
+    const dialog = document.querySelector<HTMLDialogElement>(".video-consent")!;
+    let requested: HTMLButtonElement;
+
+    document.querySelectorAll<HTMLButtonElement>(".video-thumbnail").forEach((thumbnail) => {
+        thumbnail.addEventListener("click", () => {
+            requested = thumbnail;
+            dialog.returnValue = "";
+            dialog.showModal();
         });
     });
+    dialog.addEventListener("close", () => {
+        if (dialog.returnValue === "accept") play(requested);
+    });
+
+    function play(thumbnail: HTMLButtonElement) {
+        const player = document.createElement("iframe");
+        const { videoId, start, end } = thumbnail.dataset;
+        const options = new URLSearchParams({ autoplay: "1", rel: "0", ...(start && { start }), ...(end && { end }) });
+        player.src = `https://www.youtube-nocookie.com/embed/${videoId}?${options}`;
+        player.title = thumbnail.getAttribute("aria-label") ?? "YouTube";
+        player.allow = "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share";
+        player.allowFullscreen = true;
+        player.referrerPolicy = "strict-origin-when-cross-origin";
+
+        const closeButton = thumbnail.closest(".video-card")!.querySelector<HTMLButtonElement>(".video-close")!;
+        closeButton.hidden = false;
+        closeButton.onclick = () => {
+            player.replaceWith(thumbnail);
+            closeButton.hidden = true;
+            thumbnail.focus();
+        };
+        thumbnail.replaceWith(player);
+        player.focus();
+    }
 </script>
