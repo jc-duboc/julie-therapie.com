@@ -7,7 +7,10 @@ import { playlists } from "./videos.json";
 //
 // The player of the site starts and stops at these times. The link to YouTube opens the video at the
 // start time, but YouTube cannot stop it at the end time.
-const clips: Record<string, { start?: string; end?: string }> = {};
+const clips: Record<string, { start?: string; end?: string }> = {
+    "iVKwFR92aEs": { start: "1:21:05", end: "1:38:07" },
+    "2BlOb_o2xWw": { start: "35:00", end: "1:00:40" },
+};
 
 const knownVideos = new Set(playlists.flatMap(({ videos }) => videos.map(({ id }) => id)));
 for (const id of Object.keys(clips)) {

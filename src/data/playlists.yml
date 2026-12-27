@@ -8,6 +8,8 @@
 #   title        title in the three languages
 #   description  (optional) line under the title, in the three languages
 #   hidden       (optional) true to leave the playlist out of the site
+#   videos       (optional) videos from other channels to show with this playlist: YouTube ID, title,
+#                date and (optional) description
 
 - id: PLRzKqfPtmi--QKAkLYo5fBWeuNbjbk4Bb
   slug: education
@@ -41,3 +43,12 @@
     fr: "L’émission de psychologie clinique – échanges, entretiens et participations."
     en: "The clinical psychology programme: discussions, interviews and guest appearances."
     es: "El programa de psicología clínica: conversaciones, entrevistas y participaciones."
+  videos:
+    - id: iVKwFR92aEs
+      title: "'Coup2point sur les i' du 25 novembre 2026. Hommage aux adultes protecteurs des enfants"
+      date: "2026-11-26"
+      description: "Extrait de l’émission Coup2point sur les i du 25 novembre 2026 : mes réflexions sur la colère."
+    - id: 2BlOb_o2xWw
+      title: "\"Coup2point sur les i\", du 28 oct. 2026. Des témoignages douloureux mais aussi des messages d'espoir"
+      date: "2026-10-29"
+      description: "Extrait de l’émission Coup2point sur les i du 28 octobre 2026 : mes réflexions sur le déni."

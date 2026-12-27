@@ -1,7 +1,6 @@
 ---
 import { Font } from "astro:assets";
 import Footer from "../components/Footer.astro";
-import Icon from "../components/Icon.astro";
 import Navbar from "../components/Navbar.astro";
 import { practice } from "../data/practice";
 import { structuredData } from "../data/schema";
@@ -62,7 +61,6 @@ const ogImage = absolute(`/res/img/og-image-${locale}.png`);
     <body>
         <a class="skip-link" href="#content">{text.skipToContent}</a>
         <Navbar page={page} locale={locale} />
-        <p class="banner"><Icon name="person-digging" /><strong>{text.banner.title}</strong> · {text.banner.text}</p>
         <slot />
         <Footer locale={locale} />
     </body>

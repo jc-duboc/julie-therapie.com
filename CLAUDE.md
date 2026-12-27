@@ -90,10 +90,11 @@ Choix de traduction à conserver :
 |---|---|
 | Textes des pages | `src/content/pages/{fr,en,es}/*.mdx` |
 | Tarifs, durées, téléphone, email, horaires, adresse, SIREN | `src/data/practice.ts` (et `public/llms.txt`) |
-| Menu, pied de page, bandeau « en construction », libellés | `src/i18n/ui.ts` |
+| Menu, pied de page, libellés | `src/i18n/ui.ts` |
 | Adresses des pages | `src/i18n/routes.ts` |
 | Livres | `src/data/books.ts` |
 | Titres et ordre des playlists | `src/data/playlists.yml`, puis `npm run videos` |
+| Vidéo d'une autre chaîne (émission où Julie intervient) | `videos:` dans `src/data/playlists.yml`, puis `npm run videos` |
 | Extrait d'une vidéo (début et fin) | `src/data/clips.ts` |
 | Données pour les moteurs de recherche | `src/data/schema.ts` |
 | Couleurs et mise en page | `src/styles/global.css` (variables en haut du fichier) |
@@ -142,7 +143,7 @@ psychothérapie. Pour Julie, l'impact réel proviendra de :
 4. **Google Search Console**: ajouter `julie-therapie.com`, soumettre le sitemap (`https://julie-therapie.com/sitemap.xml`) pour accélérer l'indexation initiale.
 5. **Bing Webmaster Tools**: même chose pour Bing (et donc indirectement pour ChatGPT Search, qui utilise l'index Bing).
 
-À faire au lancement officiel (retrait du bandeau « en construction »).
+À faire au lancement officiel.
 
 # Installer le projet sur un nouvel ordinateur
 
@@ -231,4 +232,3 @@ gh run view <run-id> --log-failed   # uniquement si le run a échoué
 - **Ne pas** ajouter Google Analytics ou tout autre tracker (public sensible, RGPD strict pour les professions de santé).
 - **Ne pas** insérer de contenu médical ou de diagnostic dans les pages : on parle de ce qu'elle accompagne, pas de définir ou traiter telle ou telle pathologie.
 - **Ne pas** inventer de publications, formations, partenariats. Si l'info n'est pas connue, marquer « à venir » ou demander.
-- **Ne pas** supprimer le bandeau « site en construction » sans validation explicite : il évite qu'un visiteur attribue à un cabinet ouvert des infos provisoires.

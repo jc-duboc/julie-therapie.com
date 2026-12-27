@@ -68,6 +68,20 @@
             },
             "videos": [
                 {
+                    "id": "iVKwFR92aEs",
+                    "title": "'Coup2point sur les i' du 25 novembre 2026. Hommage aux adultes protecteurs des enfants",
+                    "date": "2026-11-26",
+                    "description": "Extrait de l’émission Coup2point sur les i du 25 novembre 2026 : mes réflexions sur la colère.",
+                    "thumbnail": "/res/img/videos/iVKwFR92aEs.jpg"
+                },
+                {
+                    "id": "2BlOb_o2xWw",
+                    "title": "\"Coup2point sur les i\", du 28 oct. 2026. Des témoignages douloureux mais aussi des messages d'espoir",
+                    "date": "2026-10-29",
+                    "description": "Extrait de l’émission Coup2point sur les i du 28 octobre 2026 : mes réflexions sur le déni.",
+                    "thumbnail": "/res/img/videos/2BlOb_o2xWw.jpg"
+                },
+                {
                     "id": "NpLHS7xTWEQ",
                     "title": "video Coup2point 16 octobre 2024",
                     "date": "2024-10-23",

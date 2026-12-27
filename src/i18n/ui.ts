@@ -11,7 +11,6 @@ const fr = {
     onThisPage: "Sur cette page",
     logoAlt: "Logo Julie Thérapie : un cerveau dans des mains formant un cœur",
     ogImageAlt: "Julie Thérapie, cabinet de psychothérapie de Julie-Christine Duboc, psychologue clinicienne",
-    banner: { title: "Site en construction", text: "Les informations présentées peuvent encore évoluer." },
     nav: {
         home: "Accueil",
         problems: "Problèmes traités",
@@ -65,7 +64,6 @@ const en: typeof fr = {
     onThisPage: "On this page",
     logoAlt: "Julie Thérapie logo: a brain held in two hands that form a heart",
     ogImageAlt: "Julie Thérapie, psychotherapy practice of Julie-Christine Duboc, clinical psychologist",
-    banner: { title: "Website under construction", text: "The information shown here may still change." },
     nav: {
         home: "Home",
         problems: "Areas of practice",
@@ -119,7 +117,6 @@ const es: typeof fr = {
     onThisPage: "En esta página",
     logoAlt: "Logotipo de Julie Thérapie: un cerebro entre dos manos que forman un corazón",
     ogImageAlt: "Julie Thérapie, consulta de psicoterapia de Julie-Christine Duboc, psicóloga clínica",
-    banner: { title: "Sitio en construcción", text: "La información presentada aún puede cambiar." },
     nav: {
         home: "Inicio",
         problems: "Problemas tratados",

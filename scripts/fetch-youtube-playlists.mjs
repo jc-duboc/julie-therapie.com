@@ -4,7 +4,7 @@
  *
  *   1. Scrape the channel's /playlists page to list every public playlist (title + ID).
  *   2. Merge that list with the manual settings in src/data/playlists.yml (order, slug, translated
- *      title and description, `hidden: true`).
+ *      title and description, `hidden: true`, videos from other channels).
  *   3. Fetch the RSS feed of each kept playlist and write everything to src/data/videos.json.
  *   4. Download the thumbnails to public/res/img/videos/, so that visitors send no request to Google.
  *
@@ -219,6 +219,16 @@ function firstParagraph(s, maxChars = 240) {
     return text.length > maxChars ? text.slice(0, maxChars - 1).trimEnd() + "…" : text;
 }
 
+// Adds the videos listed in playlists.yml, which come from other channels.
+async function addVideos(videos, added) {
+    const others = videos.filter(({ id }) => !added.some((video) => video.id === id));
+    for (const { id, title, date, description = "" } of added) {
+        const thumbnail = await saveThumbnail(id, `https://i.ytimg.com/vi/${id}/hqdefault.jpg`);
+        others.push({ id, title, date, description, thumbnail });
+    }
+    return others.sort((a, b) => b.date.localeCompare(a.date));
+}
+
 // Returns the address of the local copy, or null when there is none.
 async function saveThumbnail(videoId, url) {
     const file = new URL(`${videoId}.jpg`, THUMBNAILS_DIR);
@@ -256,7 +266,7 @@ async function main() {
     }
 
     const results = await Promise.all(
-        mergePlaylists(manual, discovered).map(async ({ id, slug, title, description = null }) => {
+        mergePlaylists(manual, discovered).map(async ({ id, slug, title, description = null, videos: added = [] }) => {
             let videos;
             try {
                 videos = parseFeed(await fetchFeed(id));
@@ -266,6 +276,7 @@ async function main() {
                 videos = known.find((p) => p.id === id)?.videos;
                 warn(`playlist ${slug}: ${e.message}: ${videos ? "using the known videos" : "left out"}`);
             }
+            if (videos && added.length) videos = await addVideos(videos, added);
             return { id, slug, title, description, videos };
         }),
     );

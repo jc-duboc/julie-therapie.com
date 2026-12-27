@@ -31,7 +31,7 @@ L'aperçu s'ouvre sur <http://localhost:4444> et se met à jour à chaque sauveg
 | --- | --- |
 | Le texte d'une page | `src/content/pages/fr/`, `en/` ou `es/` |
 | Un tarif, une durée, le téléphone, l'email, l'adresse, les horaires | `src/data/practice.ts` |
-| Le menu, le pied de page, le bandeau « en construction » | `src/i18n/ui.ts` |
+| Le menu, le pied de page | `src/i18n/ui.ts` |
 | La liste des livres | `src/data/books.ts` |
 | Le titre ou l'ordre des playlists YouTube | `src/data/playlists.yml`, puis `npm run videos` |
 | Le passage d'une vidéo à montrer | `src/data/clips.ts` |
@@ -79,6 +79,8 @@ L'onglet Actions du dépôt GitHub montre l'avancement.
 ### Après l'ajout d'une vidéo sur YouTube
 
 Le site ne surveille pas la chaîne. Pour y faire apparaître une nouvelle vidéo, publier le site comme ci-dessus : `npm run videos` récupère la liste, les titres et les vignettes. La vidéo doit être dans une playlist publique de la chaîne.
+
+Pour montrer une vidéo d'une autre chaîne, l'ajouter sous `videos:` dans `src/data/playlists.yml` (identifiant YouTube, titre, date, description), puis lancer `npm run videos`.
 
 ## En cas de problème
 

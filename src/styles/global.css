@@ -7,7 +7,6 @@
     --lapis-blue: #0e6ba8;
     --uranian-blue: #a6e1fa;
     --muted: #54677d;
-    --amber-dark: #a87e54;
     --green: #198754;
     --red: #dc3545;
 
@@ -345,21 +344,6 @@ h3 .icon {
         padding: 0.45rem 0.7rem;
         font-size: 1rem;
     }
-}
-
-/* --- Banner --------------------------------------------------------------- */
-
-.banner {
-    margin: 0;
-    padding: 0.5rem 1.7rem;
-    background-color: color-mix(in srgb, var(--amber-dark) 16%, var(--cream));
-    border-bottom: 1px solid color-mix(in srgb, var(--amber-dark) 30%, var(--cream));
-    color: #43321f;
-    font-size: 0.93rem;
-}
-
-.banner .icon {
-    margin-right: 0.5rem;
 }
 
 /* --- Page frame ----------------------------------------------------------- */
