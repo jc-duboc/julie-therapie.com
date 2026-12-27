@@ -66,7 +66,7 @@ export function structuredData(locale: Locale, site: URL) {
         jobTitle: text.jobTitle,
         url: absolute(pageUrl("about", locale)),
         image: absolute("/res/img/avatar.jpg"),
-        sameAs: [practice.linkedin, practice.youtube],
+        sameAs: [practice.linkedin, practice.youtube, practice.facebook, practice.instagram],
         knowsLanguage: ["fr", "en", "es"],
         knowsAbout: text.topics,
         identifier: { "@type": "PropertyValue", propertyID: "RPPS", value: practice.rpps },
