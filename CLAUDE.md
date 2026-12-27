@@ -51,135 +51,116 @@ You are a CONTEXT ENGINEER. Every irrelevant token degrades response quality. Tr
 
 # This project
 
-Site du **cabinet de psychothérapie de Julie-Christine Duboc**, psychologue clinicienne (Master psychologie clinique Paris 8, 2016 ; DU Victimologie Paris 5, 2020)
+Site du cabinet de psychothérapie de Julie-Christine Duboc, psychologue clinicienne (Master psychologie clinique Paris 8, 2016 ; DU Victimologie Paris 5, 2020), en français, anglais et espagnol.
 
-## Stack
+- Astro (site statique) et MDX, sans framework d'interface ni bibliothèque CSS. TypeScript strict.
+- Hébergement : GitHub Pages, publié par GitHub Actions à chaque push sur `main` (dépôt public `jc-duboc/julie-therapie.com`). Domaine : `julie-therapie.com` (`public/CNAME`).
 
-- **Quarto 1.9+** (site type `website`), engine `knitr` mais pas de code à exécuter pour l'instant
-- **Thème :** custom via `_brand.yml` (palette bleu marine -> bleu glace + accent ambré pour les
-  avertissements) + `libs/styles.scss`
-- **Extensions :** `quarto-ext/fontawesome` (shortcode `{{< fa ... >}}`) et `mcanouil/iconify`
-  (shortcode `{{< iconify ... >}}`) -- déjà installées dans `_extensions/`
-- **Polices :** Lora (titres, serif), Inter (corps, sans)
-- **Hébergement :** GitHub Pages, déploiement via GitHub Actions sur push vers `main` (repo: jc-duboc/julie-therapie.com, public)
-- **Domaine :** `julie-therapie.com` (CNAME en racine)
+## Commandes
+
+```bash
+npm ci                         # installer les dépendances (après un clone, ou si package-lock.json a changé)
+npm run dev                    # aperçu en direct sur http://localhost:4444
+npm run build                  # contrôle des traductions, contrôle des types, construction dans dist/
+npm run translations:accept booking    # déclarer que booking.mdx est à jour en EN et ES (plusieurs noms possibles)
+npm run videos                 # rafraîchir src/data/videos.json et les vignettes depuis YouTube
+```
+
+## Règle des traductions
+
+Le français est la langue de référence. Toute modification d'une page de `src/content/pages/fr/` doit être reportée dans `en/` et `es/`, puis validée par `npm run translations:accept <page>`. Sans cela, `npm run build` échoue, et la publication aussi. L'empreinte `source:` dans l'en-tête des pages EN et ES sert à ce contrôle : ne pas la modifier à la main, et ne pas lancer `translations:accept` sans avoir reporté la modification. Le contrôle ne couvre que les pages : dans `src/data/` et `src/i18n/ui.ts`, les trois langues sont côte à côte, à modifier ensemble.
+
+Faire ces traductions soi-même quand Julie demande une modification en français, sans attendre qu'elle y pense, et lui dire que les versions anglaise et espagnole ont suivi.
+
+Choix de traduction à conserver :
+
+- « Psychologue clinicienne » : toujours rattacher le titre à la France sur l'accueil (« Clinical psychologist (France) », « Psicóloga clínica (Francia) »). C'est un titre réglementé au Royaume-Uni et un titre de spécialiste en Espagne.
+- Diplômes : garder l'intitulé français à côté de la traduction.
+- Vouvoiement en espagnol (« usted »), anglais britannique.
+- Horaires suivis de « heure française » en EN et ES, numéros d'urgence signalés comme français.
+- Livres et vidéos : préciser en EN et ES qu'ils sont en français.
+
+## Où modifier quoi
+
+| Élément | Fichier |
+|---|---|
+| Textes des pages | `src/content/pages/{fr,en,es}/*.mdx` |
+| Tarifs, durées, téléphone, email, horaires d'ouverture | `src/data/practice.ts` (et `public/llms.txt`) |
+| Menu, pied de page, bandeau « en construction », libellés | `src/i18n/ui.ts` |
+| Adresses des pages | `src/i18n/routes.ts` |
+| Livres | `src/data/books.ts` |
+| Titres et ordre des playlists | `src/data/playlists.yml`, puis `npm run videos` |
+| Extrait d'une vidéo (début et fin) | `src/data/clips.ts` |
+| Données pour les moteurs de recherche | `src/data/schema.ts` |
+| Couleurs et mise en page | `src/styles/global.css` (variables en haut du fichier) |
+
+Les tarifs et les horaires apparaissent aussi dans certaines descriptions en tête de page (`description:`) : chercher l'ancienne valeur dans `src/` et `public/llms.txt` après une modification.
+
+Ajouter une page : l'ajouter dans `slugs` (`routes.ts`), créer les trois fichiers `.mdx`, puis l'ajouter au menu (`src/components/Navbar.astro` et `ui.ts`). Lien interne : `<PageLink to="booking">...</PageLink>` ou `<Button to="booking">`, jamais une adresse écrite en dur.
 
 ## Conventions
 
-- **Tout le contenu visiteur est en français.** Les commentaires internes (README, CLAUDE.md,
-  noms de fichiers) peuvent rester en français aussi -- c'est cohérent et lisible pour elle.
-- **Pas d'emojis dans le contenu rendu.** Utiliser `{{< fa nom-icone >}}` pour les pictos.
-- **Pas de cookies analytiques ni de traceurs** (secret professionnel, public sensible).
-- **Liens internes :** chemins relatifs (`../prise-de-rdv/index.qmd`) ou absolus depuis la racine
-  (`/content/...`).
-- **Images :** dans `res/img/`. Placeholders SVG en attendant les vraies (photo de profil, logo,
-  og-image).
-- **Sections marquées `<!-- TODO ... -->`** ou avec des callouts « à venir / en construction » :
-  remplir au fil de l'eau, ne pas inventer de contenu factuel (publications, tarifs précis non
-  confirmés, etc.).
+- Pas d'emojis dans les pages : utiliser `<Icon name="..." />` (icônes Font Awesome 6, familles solid et brands).
+- Pas de cookies analytiques ni de traceurs. Aucune requête vers un service tiers à l'ouverture d'une page : polices et vignettes sont servies par le site, le lecteur YouTube n'est chargé qu'au clic.
+- Ne pas inventer de contenu factuel (publications, formations, tarifs). Si l'information manque, écrire « à venir » ou demander.
+- Contenu visiteur dans les trois langues. Documentation interne en français, commentaires de code en anglais.
 
-## Fichiers clés
+# Architecture Decisions
 
-- `_quarto.yml` -- configuration site, navbar (avec dropdown Ressources), footer, bandeau
-  d'annonce
-- `_brand.yml` -- couleurs (palette bleu marine -> bleu glace + cream + amber) et typographie
-- `libs/styles.scss` -- styles personnalisés (cards, tags, tariff-table, contact-grid,
-  video-card...)
-- `index.qmd` -- page d'accueil avec layout `about: trestles`
-- `content/*/index.qmd` -- pages de contenu
-- `content/ressources/videos/` -- listing-driven : `index.qmd` + `video-card.ejs` (template
-  Quarto, **doit** être enveloppé dans ```` ```{=html} ```` pour éviter que Pandoc traite
-  les lignes indentées comme un code block) + `videos_*.yml` (auto-générés par le script Node)
-- `scripts/fetch-youtube-playlists.mjs` -- récupère les flux RSS YouTube et écrit les YAML
-  consommés par le listing. Node 18+, zéro dépendance.
-- `.github/workflows/publish.yml` -- déploiement automatique sur push + cron quotidien
-  04:17 UTC pour rafraîchir la liste des vidéos sans commit.
+- **Astro plutôt que Quarto** : Quarto ne gère pas les sites multilingues.
+- **Table de routes maison** (`src/i18n/routes.ts`) plutôt que l'option `i18n` d'Astro : les adresses sont traduites (`/consultations/`, `/en/sessions-and-fees/`), ce que l'option d'Astro ne sait pas faire. Une seule route (`src/pages/[...path].astro`) produit toutes les pages.
+- **Sitemap maison** : `@astrojs/sitemap` ne sait pas relier entre elles des pages dont l'adresse est traduite.
+- **Schema.org** : `LocalBusiness` et `Person`. Le type `Psychologist` n'existe pas dans schema.org.
+- **`src/data/videos.json` et `public/res/img/videos/` restent dans Git** même s'ils sont générés : YouTube répond souvent 404 aux serveurs de GitHub, et le script reprend alors les données connues, avec un avertissement. Les mises à jour nocturnes ne sont pas enregistrées dans Git : après un refus de YouTube, une vidéo récente peut disparaître jusqu'à la mise à jour suivante. Pour ajouter une vidéo de façon sûre : lancer `npm run videos` en local et envoyer le résultat.
+- **Découverte automatique des playlists** par lecture de la page de la chaîne, sans l'API YouTube (choix assumé, fragile). En cas de panne, ajouter la playlist dans `playlists.yml`.
+- **Extraits vidéo** : le lecteur YouTube respecte le début et la fin, mais le lien vers YouTube ne peut fixer que le début. Un visiteur peut toujours dépasser la fin avec la barre de lecture.
+- **Deux workflows** : `publish.yml` (push) et `refresh-videos.yml` (tous les jours à 04:17 UTC). GitHub désactive un workflow programmé après 60 jours sans activité dans le dépôt. Séparés, seul le second est désactivé et un push publie toujours. Pour le réactiver : `gh workflow enable refresh-videos.yml`.
 
-## Mode encryption (phase pre-launch)
+Pièges :
 
-Tant que le site n'est pas officiellement ouvert, l'intégralité de `_site/` est chiffrée par
-[`staticrypt`](https://github.com/robinmoisson/staticrypt) directement dans la pipeline GitHub
-Actions (inspiré de `robjhyndman/quarto-password`). Conséquences :
+- Le processeur Markdown d'Astro transforme `--` en tiret cadratin : écrire « – » directement.
+- Astro est strict sur le HTML : une balise non fermée fait échouer la construction.
+- Dans un `.mdx`, laisser une ligne vide après `<div>` et avant `</div>`, sinon le Markdown à l'intérieur n'est pas interprété. Les composants (`Button`, `Callout`, `Grid`...) s'utilisent sans import.
 
-- Le mot de passe est stocké dans le secret GitHub Actions `SITE_PASSWORD` (Settings > Secrets and
-  variables > Actions). Rotation : modifier le secret puis relancer le workflow.
-- `publish.yml` neutralise tous les fichiers non-HTML qui fuiteraient du contenu avant le
-  chiffrement, parce que staticrypt ne chiffre que les fichiers HTML :
-  - **suppression** de `search.json`, `listings.json`, `sitemap.xml`, `llms.txt` ;
-  - **réécriture** de `robots.txt` en `Disallow: /` pour empêcher Google d'indexer les pages
-    de mot de passe staticrypt (sinon pollution durable de l'index, survit au lancement).
-- La recherche Quarto est donc cassée tant que le mode encryption est actif -- c'est volontaire.
-- Pour retirer la protection au lancement public : supprimer toutes les étapes entre
-  `Render Quarto site` et `Upload artifact` dans `publish.yml`, puis retirer aussi le secret du
-  repo et le bandeau « site en construction » dans `_quarto.yml`. **Tout le reste** (robots.txt
-  final, llms.txt, JSON-LD, sitemap auto-généré) s'active alors automatiquement, voir la
-  section SEO et Découvrabilité plus bas.
+# Référencement
 
-## SEO
-
-Le site est instrumenté pour être trouvable par les moteurs de recherche et par les assistants
-IA dès la levée de l'encryption. Ce qui est déjà en place :
-
-- **`robots.txt`** (racine) : version finale « allow all » + liste explicite des bots LLM
-  autorisés (GPTBot, ClaudeBot, PerplexityBot, Google-Extended, etc.). Référence la sitemap.
-  **Pendant l'encryption**, `publish.yml` l'écrase par `Disallow: /` ; la version finale
-  réapparaît dès que l'étape `Strip content-leaking artefacts` est supprimée.
-- **`llms.txt`** (racine, spec [llmstxt.org](https://llmstxt.org)) : sommaire structuré du
-  site (titre + résumé en blockquote + liens vers les pages principales et secondaires) destiné
-  aux crawlers LLM. Supprimé pendant l'encryption, servi en clair après.
-- **`libs/jsonld.html`** : Schema.org JSON-LD de type `Psychologist` injecté dans le `<head>`
-  de chaque page via `format.html.include-in-header` dans `_quarto.yml`. Contient identité,
-  RPPS, coordonnées, adresse régionale, horaires, langues, spécialités, diplômes et
-  credentials. **Chiffré avec le reste du HTML pendant l'encryption**, devient lisible dès la
-  levée. À mettre à jour si Julie change ses tarifs, sa zone d'activité, ses formations.
-- **`description-meta` par page** : chaque `*.qmd` a un `description-meta` dans son front
-  matter, qui devient `<meta name="description">` dans le HTML rendu. La page Vidéos est
-  auto-générée -- la ligne est ajoutée par `scripts/fetch-youtube-playlists.mjs`.
-- **OpenGraph / Twitter Card** : déjà configurés dans `_quarto.yml`, image à
-  `/res/img/og-image.png`.
-- **Sitemap** : Quarto la génère automatiquement (`_site/sitemap.xml`), supprimée pendant
-  l'encryption, présente dès la levée.
+Le site est public et indexable : `public/robots.txt` autorise les moteurs et les assistants IA, `public/llms.txt` résume le site pour ces derniers (à tenir à jour à la main), le sitemap et les balises `hreflang` sont générés. Chaque page a sa `description:`.
 
 ## Découvrabilité
 
-Le SEO on-site ci-dessus pèse beaucoup moins que la présence locale pour un cabinet de
+Le référencement du site lui-même pèse beaucoup moins que la présence locale pour un cabinet de
 psychothérapie. Pour Julie, l'impact réel proviendra de :
 
 1. **Google Business Profile**: ce qui apparaît dans Google Maps et dans le panneau de droite des recherches « psychologue <ville> ».
 2. **Doctolib**, même sans système de réservation en ligne (Julie utilise virement + téléphone).
    Une fiche profil sur Doctolib remonte presque toujours en première page Google pour les recherches santé. Backlink à très forte autorité.
 3. **Psychologue.net, Therapeutes.com, Annuaire des thérapeutes**: annuaires français spécialisés, gratuit ou freemium. Backlinks supplémentaires.
-4. **Google Search Console**: une fois le site lancé, ajouter `julie-therapie.com`, soumettre le sitemap (`https://julie-therapie.com/sitemap.xml`) pour accélérer l'indexation initiale.
+4. **Google Search Console**: ajouter `julie-therapie.com`, soumettre le sitemap (`https://julie-therapie.com/sitemap.xml`) pour accélérer l'indexation initiale.
 5. **Bing Webmaster Tools**: même chose pour Bing (et donc indirectement pour ChatGPT Search, qui utilise l'index Bing).
 
-A vérifier quand le site sera lancé/décrypté.
+À faire au lancement officiel (retrait du bandeau « en construction »).
 
-## Installer le projet sur un nouvel ordinateur
+# Installer le projet sur un nouvel ordinateur
 
 ### Audit au premier contact
 
-À la première session sur une machine, vérifier les outils disponibles et installer ceux qui manquent:
+À la première session sur une machine, vérifier les outils disponibles et installer ceux qui manquent :
 
 ```powershell
 git --version          # >= 2.40
-node --version         # >= 18 (idéalement LTS 20+)
-quarto --version       # >= 1.9
+node --version         # >= 22.23.4 (idéalement la LTS en cours)
 gh auth status         # doit indiquer "Logged in"
 ```
 
-Installer **sans poser de question** (sauf pour `gh auth login` qui ouvre un navigateur et requiert son action).
-Tous les outils ci-dessous sont disponibles via `winget` (préinstallé sur Windows 10/11) :
+Installer **sans poser de question** (sauf pour `gh auth login` qui ouvre un navigateur et requiert son action). Tous les outils sont disponibles via `winget` (préinstallé sur Windows 10/11) :
 
 | Outil | Commande d'installation | Rôle |
 |---|---|---|
 | Git | `winget install --id Git.Git -e --source winget` | Cloner, commit, push |
-| Node.js LTS | `winget install --id OpenJS.NodeJS.LTS -e --source winget` | Script YouTube |
-| Quarto | `winget install --id Quarto.Quarto -e --source winget` | Aperçu / rendu local |
+| Node.js LTS | `winget install --id OpenJS.NodeJS.LTS -e --source winget` | Aperçu et construction du site |
 | GitHub CLI | `winget install --id GitHub.cli -e --source winget` | Auth Git + push |
 
-**Après une installation winget, fermer puis rouvrir le terminal** pour rafraîchir le PATH. Si
-Claude Code tourne dans un terminal intégré qui ne peut pas être rouvert, lancer un nouveau
-shell explicitement (`pwsh` ou `cmd`) plutôt que d'insister sur celui en cours.
+**Après une installation winget, fermer puis rouvrir le terminal** pour rafraîchir le PATH. Si Claude Code tourne dans un terminal intégré qui ne peut pas être rouvert, lancer un nouveau shell explicitement (`pwsh` ou `cmd`) plutôt que d'insister sur celui en cours.
 
 ### Configuration Git (une seule fois)
 
@@ -208,23 +189,24 @@ git clone https://github.com/jc-duboc/julie-therapie.com.git
 cd julie-therapie.com
 ```
 
+Puis `npm ci` dans le dossier du projet.
+
 ### Cycle de modification
 
-1. Si il y a des modifications non-commit/pushed au démarrage d'une nouvelle session, le signaler a l'utilisateur et proposer de publier/mettre a jour le site avant de commencer une nouvelle session de modifications (ou de ne rien faire -> combiner les changements antérieurs avec les futurs en une seule vague)
-2. Toujours effectuer un `git pull` en début de session/chat.
-3. Toujours lancer `quarto preview` en arrière-plan et donner l'URL locale (typiquement `http://localhost:4444`) pour que l'utilisateur voie le rendu des changements effectués en temps réel.
-4. Si les instructions sont claires, faire les modifications demandées sans demander confirmation.
+1. S'il y a des modifications non-commit/pushed au démarrage d'une nouvelle session, le signaler à l'utilisateur et proposer de publier/mettre à jour le site avant de commencer une nouvelle session de modifications (ou de ne rien faire -> combiner les changements antérieurs avec les futurs en une seule vague).
+2. Toujours effectuer un `git pull` en début de session/chat, puis `npm ci` si `package-lock.json` a changé.
+3. Toujours lancer `npm run dev` en arrière-plan et donner l'URL locale (`http://localhost:4444`) pour que l'utilisateur voie le rendu des changements effectués en temps réel.
+4. Si les instructions sont claires, faire les modifications demandées sans demander confirmation, dans les trois langues.
 
 ### Publication (à la demande de l'utilisateur, sans confirmation supplémentaire)
 
-Quand l'utilisateur demande de **publier / synchroniser / mettre à jour / envoyer en ligne** le
-site (peu importe les mots exacts -- « publie », « synchronise », « envoie en ligne », « mets
-à jour le site », « pousse »...), exécuter d'une traite, **sans redemander confirmation** :
+Quand l'utilisateur demande de **publier / synchroniser / mettre à jour / envoyer en ligne** le site (peu importe les mots exacts : « publie », « synchronise », « envoie en ligne », « mets à jour le site », « pousse »...), exécuter d'une traite, **sans redemander confirmation** :
 
-1. `git status` puis `git add <fichiers>`
-2. `git commit -m "..."` avec un message descriptif, sans co-author Claude (c'est un site professionnel maintenu par une seule personne, pas un projet collaboratif).
-3. `git push`.
-4. **Vérifier le déploiement** (i.e. status de la pipeline CI/CD) pour pouvoir confirmer qu'il n'y a pas eu de soucis. Si il y en a, les corriger automatiquement.
+1. `npm run build`, et corriger ce qui échoue.
+2. `git status` puis `git add <fichiers>`
+3. `git commit -m "..."` avec un message descriptif, sans co-author Claude (c'est un site professionnel maintenu par une seule personne, pas un projet collaboratif).
+4. `git push`.
+5. **Vérifier le déploiement** (i.e. status de la pipeline CI/CD) pour pouvoir confirmer qu'il n'y a pas eu de soucis. S'il y en a, les corriger automatiquement. Si aucun run n'apparaît, vérifier que le workflow est actif avec `gh workflow list -a`.
 ```powershell
 gh run watch --exit-status
 # ou si plusieurs runs concurrents :
@@ -234,19 +216,14 @@ gh run view <run-id> --log-failed   # uniquement si le run a échoué
 
 ### Règles d'interaction
 
-- **Pas de jargon technique** non expliqué : « le terminal » plutôt que « PowerShell », « la
-  navbar » avec une parenthèse « (le menu en haut) » la première fois, etc.
+- **Pas de jargon technique** non expliqué : « le terminal » plutôt que « PowerShell », « la navbar » avec une parenthèse « (le menu en haut) » la première fois, etc.
 - **Confirmation avant toute action destructive** : suppression de fichier, `git reset`, force push, ...
 - Si une commande échoue : **traduire l'erreur en une phrase claire** et proposer une action. Ne pas coller la stack trace brute.
-- Ne jamais toucher au secret GitHub Actions `SITE_PASSWORD` sans demande explicite de l'utilisateur.
+- Ne jamais toucher aux secrets GitHub Actions sans demande explicite de l'utilisateur.
 
-## Anti-patterns à éviter
+# Anti-patterns à éviter
 
-- **Ne pas** ajouter Google Analytics ou tout autre tracker (le `_quarto.yml` ne doit pas le faire
-  -- public sensible, RGPD strict pour les professions de santé).
-- **Ne pas** insérer de contenu médical ou de diagnostic dans les pages : on parle de ce qu'elle
-  accompagne, pas de définir ou traiter telle ou telle pathologie.
-- **Ne pas** inventer de publications, formations, partenariats. Si l'info n'est pas connue,
-  marquer « à venir » ou demander.
-- **Ne pas** supprimer le bandeau « site en construction » sans validation explicite -- il évite
-  qu'un visiteur attribue à un cabinet ouvert des infos provisoires.
+- **Ne pas** ajouter Google Analytics ou tout autre tracker (public sensible, RGPD strict pour les professions de santé).
+- **Ne pas** insérer de contenu médical ou de diagnostic dans les pages : on parle de ce qu'elle accompagne, pas de définir ou traiter telle ou telle pathologie.
+- **Ne pas** inventer de publications, formations, partenariats. Si l'info n'est pas connue, marquer « à venir » ou demander.
+- **Ne pas** supprimer le bandeau « site en construction » sans validation explicite : il évite qu'un visiteur attribue à un cabinet ouvert des infos provisoires.

@@ -1,0 +1,25 @@
+---
+import { formatDuration, formatPrice, sessions } from "../data/practice";
+import { localeOf } from "../i18n/routes";
+import { ui } from "../i18n/ui";
+
+const locale = localeOf(Astro.url);
+const labels = ui[locale].sessions;
+---
+
+<table class="price-table">
+    <thead>
+        <tr><th scope="col">{labels.format}</th><th scope="col">{labels.duration}</th><th scope="col">{labels.price}</th></tr>
+    </thead>
+    <tbody>
+        {
+            Object.values(sessions).map(({ name, minutes, euros }) => (
+                <tr>
+                    <td>{name[locale]}</td>
+                    <td>{formatDuration(minutes, locale)}</td>
+                    <td class="price">{formatPrice(euros, locale)}</td>
+                </tr>
+            ))
+        }
+    </tbody>
+</table>

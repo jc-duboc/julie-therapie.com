@@ -1,0 +1,75 @@
+---
+import { getEntry, render } from "astro:content";
+import Books from "../components/Books.astro";
+import Button from "../components/Button.astro";
+import Callout from "../components/Callout.astro";
+import ContactCards from "../components/ContactCards.astro";
+import Grid from "../components/Grid.astro";
+import Hero from "../components/Hero.astro";
+import Hours from "../components/Hours.astro";
+import Icon from "../components/Icon.astro";
+import PageLink from "../components/PageLink.astro";
+import PriceTable from "../components/PriceTable.astro";
+import SessionFacts from "../components/SessionFacts.astro";
+import Tags from "../components/Tags.astro";
+import Videos from "../components/Videos.astro";
+import { practice } from "../data/practice";
+import { playlists } from "../data/videos.json";
+import { locales, pageIds, pageUrl, type Locale, type PageId } from "../i18n/routes";
+import { ui } from "../i18n/ui";
+import Base from "../layouts/Base.astro";
+
+// Every page exists in every language: a missing file stops the build (see getEntry below).
+export function getStaticPaths() {
+    return locales.flatMap((locale) =>
+        pageIds.map((page) => ({
+            params: { path: pageUrl(page, locale).slice(1, -1) || undefined },
+            props: { page, locale },
+        })),
+    );
+}
+
+interface Props {
+    page: PageId;
+    locale: Locale;
+}
+
+const { page, locale } = Astro.props;
+const entry = await getEntry("pages", `${locale}/${page}`);
+if (!entry) throw new Error(`Missing page: src/content/pages/${locale}/${page}.mdx`);
+
+const { title, subtitle, browserTitle, description } = entry.data;
+const { Content, headings } = await render(entry);
+
+// Components that the .mdx files can use without importing them.
+const components = {
+    Books, Button, Callout, ContactCards, Grid, Hero, Hours, Icon, PageLink, PriceTable, SessionFacts, Tags, Videos,
+};
+
+const sections =
+    page === "videos"
+        ? playlists.map((playlist) => ({ slug: playlist.slug, text: playlist.title[locale] }))
+        : headings.filter(({ depth }) => depth === 2);
+---
+
+<Base page={page} locale={locale} title={browserTitle ?? `${title} – ${practice.siteName}`} description={description}>
+    {
+        page === "home" ? (
+            <main id="content" class="home"><Content components={components} /></main>
+        ) : (
+            <div class="page">
+                <main id="content">
+                    <h1>{title}</h1>
+                    {subtitle && <p class="subtitle">{subtitle}</p>}
+                    <Content components={components} />
+                </main>
+                {sections.length > 1 && (
+                    <nav class="contents" aria-label={ui[locale].onThisPage}>
+                        <p>{ui[locale].onThisPage}</p>
+                        <ul>{sections.map(({ slug, text }) => <li><a href={`#${slug}`}>{text}</a></li>)}</ul>
+                    </nav>
+                )}
+            </div>
+        )
+    }
+</Base>

@@ -1,0 +1,25 @@
+---
+import { practice } from "../data/practice";
+import { pageUrl, type Locale } from "../i18n/routes";
+import { ui } from "../i18n/ui";
+import Icon from "./Icon.astro";
+
+interface Props {
+    locale: Locale;
+}
+
+const { locale } = Astro.props;
+const text = ui[locale].footer;
+---
+
+<footer>
+    <p>
+        <span>© 2026 {practice.name}</span>
+        <a href={`${pageUrl("about", locale)}#${text.legalAnchor}`}>{text.legal}</a>
+    </p>
+    <p><span>{text.practice}</span><span>{text.place}</span></p>
+    <p class="footer-icons">
+        <a href={practice.linkedin} aria-label="LinkedIn"><Icon name="brands:linkedin" /></a>
+        <a href={`mailto:${practice.email}`} aria-label={ui[locale].contact.email}><Icon name="envelope" /></a>
+    </p>
+</footer>

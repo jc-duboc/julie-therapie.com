@@ -1,0 +1,30 @@
+---
+import { books } from "../data/books";
+import { localeOf } from "../i18n/routes";
+import { ui } from "../i18n/ui";
+
+const locale = localeOf(Astro.url);
+const text = ui[locale].books;
+---
+
+<div class="grid grid-2">
+    {
+        books.map((book) => (
+            <article class="card book-card">
+                <div class="book-cover">
+                    <img src={book.image} alt={text.cover(book.title)} loading="lazy" />
+                </div>
+                <div class="card-body">
+                    <h3 lang="fr">{book.title}</h3>
+                    <p class="book-subtitle" lang="fr">{book.subtitle}</p>
+                    <p class="book-facts"><strong>{book.year}</strong> · {text.pages(book.pages)} · {book.publisher[locale]}</p>
+                    <p>{book.description[locale]}</p>
+                    <p><span class="tag">{book.category[locale]}</span></p>
+                    <a class="button button-small" href={book.url} target="_blank" rel="noopener" aria-label={text.linkLabel(book.title)}>
+                        {text.link} →
+                    </a>
+                </div>
+            </article>
+        ))
+    }
+</div>

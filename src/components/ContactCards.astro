@@ -1,0 +1,34 @@
+---
+import { phoneFor, practice } from "../data/practice";
+import { localeOf } from "../i18n/routes";
+import { ui } from "../i18n/ui";
+import Icon from "./Icon.astro";
+
+const locale = localeOf(Astro.url);
+const labels = ui[locale].contact;
+const phone = phoneFor(locale);
+const cards = [
+    { icon: "phone", label: labels.phone, value: phone, href: `tel:${practice.phone.dial}` },
+    { icon: "comment-sms", label: labels.sms, value: phone, href: `sms:${practice.phone.dial}` },
+    { icon: "envelope", label: labels.email, value: practice.email, href: `mailto:${practice.email}` },
+    { icon: "brands:whatsapp", label: labels.whatsapp, value: phone, href: `https://wa.me/${practice.phone.dial.slice(1)}` },
+    // TODO: add Julie's Messenger account to this address (the link leads nowhere without it).
+    { icon: "brands:facebook-messenger", label: labels.messenger, value: "m.me / Facebook", href: "https://m.me/" },
+];
+---
+
+<ul class="contact-cards">
+    {
+        cards.map(({ icon, label, value, href }) => (
+            <li>
+                <a href={href}>
+                    <Icon name={icon} />
+                    <span>
+                        <strong>{label}</strong>
+                        <span class="contact-value">{value}</span>
+                    </span>
+                </a>
+            </li>
+        ))
+    }
+</ul>

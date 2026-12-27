@@ -1,232 +1,91 @@
 # julie-therapie.com
 
-Site web du cabinet de psychothérapie de **Julie-Christine Duboc** (Seine-Maritime). Bâti avec [Quarto](https://quarto.org) et publié sur GitHub Pages.
+Site du cabinet de psychothérapie de Julie-Christine Duboc, en français, anglais et espagnol. Il est construit avec [Astro](https://astro.build) et publié sur GitHub Pages.
 
-Production : <https://julie-therapie.com>
-
----
-
-## Pour les agents IA
-
-Avant d'éditer le site, lisez [`CLAUDE.md`](./CLAUDE.md) (contexte, ton, conventions, et
-procédure de premier démarrage pour un utilisateur non technique).
+Adresse : <https://julie-therapie.com>
 
 ## Démarrage assisté (Windows, sans installation manuelle)
 
 1. Ouvrir l'application Claude (onglet Code).
-2. Lui demander : « Aide-moi à installer tout ce qu'il faut pour le site `julie-therapie.com`,
-   le dépôt est sur `https://github.com/jc-duboc/julie-therapie.com`. »
-3. Autoriser les installations de Git, Quarto, Node et l'outil GitHub. Le projet sera cloné
-   dans `Documents\julie-therapie.com` (par défaut).
+2. Lui demander : « Aide-moi à installer tout ce qu'il faut pour le site `julie-therapie.com`, le dépôt est sur `https://github.com/jc-duboc/julie-therapie.com`. »
+3. Autoriser l'installation de Git, de Node et de l'outil GitHub. Le projet est copié dans `Documents\julie-therapie.com` par défaut.
 
-Pour les modifications ensuite : ouvrir Claude Code dans le dossier `julie-therapie.com` et
-lui dire ce qu'on veut changer (« remplace le tarif des consultations adultes par 70 euros »,
-« ajoute une vidéo dans la page Ressources », etc.). Il s'occupe du reste, y compris la
-publication.
+Ensuite, ouvrir Claude Code dans le dossier `julie-therapie.com` et lui dire ce qu'il faut changer : « passe la séance de couple à 100 euros », « ajoute mon nouveau livre ». Il modifie les trois langues et publie quand on le lui demande.
 
-## Démarrage rapide (utilisateur avancé)
+## Démarrage manuel
 
-Pour reprendre le projet manuellement sur un nouvel ordinateur :
-
-1. [Installer les prérequis](#1-installer-les-prerequis)
-2. [Cloner le dépôt](#2-cloner-le-depot)
-3. [Lancer un aperçu local](#3-lancer-un-apercu-local)
-4. [Modifier les pages](#4-modifier-les-pages)
-5. [Publier la nouvelle version](#5-publier-la-nouvelle-version)
-
----
-
-## 1. Installer les prérequis
-
-Une seule fois, sur la machine.
-
-### Git
-
-- **Windows :** <https://git-scm.com/download/win>
-- **macOS :** dans le Terminal, exécuter `xcode-select --install` (installe les outils Git)
-- **Linux/WSL :** `sudo apt install git`
-
-Vérifier :
-
-```bash
-git --version
-```
-
-### Quarto
-
-Quarto est l'outil qui transforme les fichiers `.qmd` en site web HTML.
-
-- Télécharger l'installateur pour votre système : <https://quarto.org/docs/get-started/>
-- Suivre l'installation graphique (Suivant > Suivant > Terminer).
-
-Vérifier :
-
-```bash
-quarto --version
-```
-
-> **Version minimale recommandée : 1.9.x**
-
-### (Optionnel) Un éditeur de texte
-
-[VS Code](https://code.visualstudio.com/) avec l'extension Quarto offre une bonne expérience pour
-modifier les pages. RStudio fonctionne aussi.
-
----
-
-## 2. Cloner le dépôt
-
-Dans un terminal :
+Il faut [Git](https://git-scm.com/downloads) et [Node.js](https://nodejs.org) 22.23.4 ou plus récent (la version LTS convient).
 
 ```bash
 git clone https://github.com/jc-duboc/julie-therapie.com.git
 cd julie-therapie.com
+npm ci
+npm run dev
 ```
 
----
+L'aperçu s'ouvre sur <http://localhost:4444> et se met à jour à chaque sauvegarde. `Ctrl + C` dans le terminal l'arrête.
 
-## 3. Lancer un aperçu local
+## Modifier le site
 
-Depuis le dossier du projet :
+| Pour changer | Ouvrir |
+| --- | --- |
+| Le texte d'une page | `src/content/pages/fr/`, `en/` ou `es/` |
+| Un tarif, une durée, le téléphone, l'email, les horaires | `src/data/practice.ts` |
+| Le menu, le pied de page, le bandeau « en construction » | `src/i18n/ui.ts` |
+| La liste des livres | `src/data/books.ts` |
+| Le titre ou l'ordre des playlists YouTube | `src/data/playlists.yml`, puis `npm run videos` |
+| Le passage d'une vidéo à montrer | `src/data/clips.ts` |
+| Les couleurs | le haut de `src/styles/global.css` |
+| Les images | `public/res/img/` |
+
+Un tarif modifié dans `practice.ts` change dans les trois langues, mais il est aussi cité dans la description de la page Consultations et dans `public/llms.txt`.
+
+### Garder les trois langues à jour
+
+La page française sert de référence. Quand elle change, il faut reporter la modification dans les pages anglaise et espagnole du même nom, puis confirmer avec le nom de la page, par exemple pour `booking.mdx` :
 
 ```bash
-quarto preview
+npm run translations:accept booking
 ```
 
-Cela ouvre automatiquement le navigateur sur `http://localhost:4444` (ou un port voisin). Le site
-**se met à jour à chaque sauvegarde** d'un fichier `.qmd`.
+Si on l'oublie, la construction du site s'arrête et indique les pages à revoir. La commande ne vérifie pas la traduction elle-même : elle enregistre que quelqu'un l'a faite.
 
-Pour quitter l'aperçu : `Ctrl + C` dans le terminal.
+### Montrer seulement un passage d'une vidéo
 
-### Rendu unique (sans serveur)
+Dans `src/data/clips.ts`, ajouter une ligne avec l'identifiant YouTube de la vidéo (ce qui suit `v=` dans son adresse), le début et la fin :
 
-Si vous voulez seulement vérifier que tout se rend correctement :
+```ts
+const clips: Record<string, { start?: string; end?: string }> = {
+    "TgGc8re-kEk": { start: "1:30", end: "12:45" },
+};
+```
+
+Le début ou la fin peuvent être omis. Le lecteur du site s'arrête à la fin indiquée ; sur YouTube, la vidéo démarre au bon endroit mais continue.
+
+## Publier
+
+Tout changement envoyé sur la branche `main` est mis en ligne automatiquement. Avant d'envoyer, vérifier que le site se construit :
 
 ```bash
-quarto render
+npm run build
+git add -A
+git commit -m "Mise à jour des tarifs"
+git push
 ```
 
-Le site final est généré dans le dossier `_site/`.
+L'onglet Actions du dépôt GitHub montre l'avancement. La page Vidéos est aussi rafraîchie chaque nuit.
 
----
+## En cas de problème
 
-## 4. Modifier les pages
-
-Toutes les pages sont des fichiers `.qmd` (markdown enrichi). La structure est la suivante :
-
-```
-.
-├── _quarto.yml                  # Configuration du site (navbar, footer, thème...)
-├── _brand.yml                   # Charte graphique (couleurs, polices, logos)
-├── index.qmd                    # Page d'accueil
-├── 404.qmd                      # Page d'erreur 404
-├── libs/
-│   └── styles.scss              # Styles personnalisés (CSS/SASS)
-├── res/
-│   └── img/                     # Images, logo, favicon, photo de profil
-├── content/
-│   ├── _metadata.yml            # Réglages communs à toutes les pages de contenu
-│   ├── problemes-traites/       # « Problèmes traités »
-│   ├── consultations/           # « Consultations & tarifs »
-│   ├── prise-de-rdv/            # « Prendre rendez-vous »
-│   ├── ressources/              # « Ressources »
-│   │   ├── index.qmd            # hub : vidéos / livres / outils
-│   │   ├── videos/              # listing des vidéos YouTube par playlist
-│   │   ├── livres/              # bibliographie thématique
-│   │   └── outils/              # fiches outils par thématique
-│   └── a-propos/                # « À propos »
-├── scripts/
-│   └── fetch-youtube-playlists.mjs # récupère les vidéos YouTube avant chaque rendu
-├── _extensions/                 # Extensions Quarto (fontawesome, iconify) - ne pas éditer
-├── CNAME                        # Domaine personnalisé : julie-therapie.com
-├── CLAUDE.md                    # Contexte du projet pour les agents IA
-├── README.md                    # Ce fichier
-└── .github/workflows/publish.yml # Déploiement automatique sur GitHub Pages
-```
-
-### Modifier un texte
-
-Ouvrir le fichier `.qmd` correspondant, modifier, sauvegarder. L'aperçu se met à jour
-automatiquement.
-
-### Modifier les couleurs / la police
-
-Éditer [`_brand.yml`](./_brand.yml). Les couleurs sont définies dans `color.palette`, puis assignées
-à des rôles (`primary`, `secondary`, ...).
-
-### Modifier la navbar / le footer
-
-Éditer la section `website:` de [`_quarto.yml`](./_quarto.yml).
-
-### Ajouter une page
-
-1. Créer un nouveau dossier dans `content/`, par exemple `content/blog/`.
-2. Y placer un fichier `index.qmd` avec un en-tête YAML :
-
-   ```yaml
-   ---
-   title: "Mon nouveau titre"
-   subtitle: "Un sous-titre court"
-   ---
-   ```
-
-3. Ajouter une entrée dans la navbar de `_quarto.yml` :
-
-   ```yaml
-   navbar:
-     left:
-       - href: content/blog/index.qmd
-         text: "Blog"
-   ```
-
-### Désactiver le bandeau « site en construction »
-
-Dans `_quarto.yml`, section `website:`, supprimer (ou commenter avec `#` au début de chaque ligne)
-le bloc :
-
-```yaml
-announcement:
-  content: "**Site en construction** ..."
-  ...
-```
-
----
-
-## 5. Publier la nouvelle version
-
-Le site est **redéployé automatiquement** dès qu'un changement est poussé sur la branche `main`.
-Workflow GitHub Actions : [`.github/workflows/publish.yml`](.github/workflows/publish.yml).
-
-Cycle de modification typique :
-
-```bash
-git pull                          # récupère les changements distants
-# ... éditer les fichiers ...
-quarto preview                    # vérifier en local
-git status                        # voir ce qui a changé
-git add -A                        # ajouter tout
-git commit -m "Mise à jour : ..." # créer un commit
-git push                          # publier
-```
-
-Une fois le push effectué, l'onglet **Actions** sur GitHub montre l'avancement du déploiement
-(2-4 minutes en général). Le site est ensuite disponible sur <https://julie-therapie.com>.
-
----
-
-## Dépannage
-
-| Symptôme                                  | Solution                                                                 |
-| ----------------------------------------- | ------------------------------------------------------------------------ |
-| `quarto: command not found`               | Quarto n'est pas installé ou pas dans le `PATH`. Réinstaller.            |
-| Aperçu ne se met pas à jour               | Fermer / relancer `quarto preview`. Vérifier la console.                 |
-| Erreur de rendu YAML                      | Vérifier l'indentation (espaces, pas tabulations) et les guillemets.     |
-| Le site ne se déploie pas après push      | Onglet **Actions** sur GitHub → cliquer sur le run rouge pour voir le log. |
-| Le domaine julie-therapie.com ne pointe pas | Vérifier les DNS chez Namecheap et l'option **Custom domain** sur GitHub. |
-
----
+| Symptôme | Solution |
+| --- | --- |
+| `Outdated translation` | Reporter la modification en anglais et en espagnol, puis lancer la commande affichée. |
+| `npm: command not found` | Installer Node.js, puis rouvrir le terminal. |
+| Le site n'est pas publié après un `git push` | Onglet Actions : ouvrir le run en rouge. S'il n'y a aucun run, réactiver « Build and Publish » dans cet onglet. |
+| Les nouvelles vidéos n'apparaissent plus | GitHub suspend la mise à jour quotidienne après 60 jours sans modification du dépôt : onglet Actions, « Refresh Videos », « Enable workflow ». |
+| Une nouvelle vidéo manque ou disparaît par moments | YouTube refuse parfois les demandes de GitHub (avertissement dans le run). Lancer `npm run videos` sur l'ordinateur, puis publier `src/data/videos.json` et `public/res/img/videos/`. |
+| Le domaine ne répond pas | Vérifier les DNS chez Namecheap et le champ « Custom domain » dans les réglages Pages du dépôt. |
 
 ## Licence
 
-© 2026 Julie-Christine Duboc. Contenu du site (textes, images) : tous droits réservés.
-Configuration technique : MIT.
+© 2026 Julie-Christine Duboc. Contenu du site (textes, images) : tous droits réservés. Configuration technique : MIT.

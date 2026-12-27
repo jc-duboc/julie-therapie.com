@@ -1,0 +1,15 @@
+---
+import { localeOf, pageUrl, type PageId } from "../i18n/routes";
+
+// Link to a page of the site, in the language of the current page.
+interface Props {
+    to: PageId;
+    hash?: string;
+    class?: string;
+}
+
+const { to, hash, class: className } = Astro.props;
+const href = pageUrl(to, localeOf(Astro.url)) + (hash ? `#${hash}` : "");
+---
+
+<a href={href} class={className}><slot /></a>

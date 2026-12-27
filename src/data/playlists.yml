@@ -1,0 +1,43 @@
+# Settings of the playlists shown on the Videos page.
+#
+# The script scripts/fetch-youtube-playlists.mjs finds the playlists of the channel on its own.
+# Playlists listed here come first, in this order. The others follow, with their YouTube title.
+#
+#   id           YouTube playlist ID (the value after list= in the address)
+#   slug         name of the section in the page address
+#   title        title in the three languages
+#   description  (optional) line under the title, in the three languages
+#   hidden       (optional) true to leave the playlist out of the site
+
+- id: PLRzKqfPtmi--QKAkLYo5fBWeuNbjbk4Bb
+  slug: education
+  title:
+    fr: "Éducation"
+    en: "Education"
+    es: "Educación"
+  description:
+    fr: "Repères sur l’éducation, le développement et la parentalité."
+    en: "Guidance on education, child development and parenting."
+    es: "Pautas sobre la educación, el desarrollo y la crianza."
+
+- id: PLRzKqfPtmi-_YWswZTNrqZLvktJztdQsN
+  slug: incestee
+  title:
+    fr: "Incestée"
+    en: "Incestée (surviving incest)"
+    es: "Incestée (sobrevivir al incesto)"
+  description:
+    fr: "Témoignages et ressources autour de l’inceste, la mémoire traumatique et la reconstruction."
+    en: "Testimonies and resources on incest, traumatic memory and recovery."
+    es: "Testimonios y recursos sobre el incesto, la memoria traumática y la reconstrucción personal."
+
+- id: PLRzKqfPtmi-94vh0fnkjBaiB9dhywmoBW
+  slug: coup2point
+  title:
+    fr: "Coup2point sur les i"
+    en: "Coup2point sur les i"
+    es: "Coup2point sur les i"
+  description:
+    fr: "L’émission de psychologie clinique – échanges, entretiens et participations."
+    en: "The clinical psychology programme: discussions, interviews and guest appearances."
+    es: "El programa de psicología clínica: conversaciones, entrevistas y participaciones."

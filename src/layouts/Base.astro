@@ -1,0 +1,69 @@
+---
+import { Font } from "astro:assets";
+import Footer from "../components/Footer.astro";
+import Icon from "../components/Icon.astro";
+import Navbar from "../components/Navbar.astro";
+import { practice } from "../data/practice";
+import { structuredData } from "../data/schema";
+import { defaultLocale, locales, pageUrl, type Locale, type PageId } from "../i18n/routes";
+import { ui } from "../i18n/ui";
+import "../styles/global.css";
+
+interface Props {
+    // Not set for the 404 page, which has no address of its own.
+    page?: PageId;
+    locale: Locale;
+    title: string;
+    description: string;
+}
+
+const { page, locale, title, description } = Astro.props;
+const text = ui[locale];
+const site = Astro.site!;
+const absolute = (path: string) => new URL(path, site).href;
+const ogImage = absolute(`/res/img/og-image-${locale}.png`);
+---
+
+<!doctype html>
+<html lang={locale}>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>{title}</title>
+        <meta name="description" content={description} />
+        <link rel="icon" type="image/png" href="/res/img/icon.png" />
+        <Font cssVariable="--font-serif" />
+        <Font cssVariable="--font-sans" />
+        {
+            page ? (
+                <Fragment>
+                    <link rel="canonical" href={absolute(pageUrl(page, locale))} />
+                    {locales.map((other) => <link rel="alternate" hreflang={other} href={absolute(pageUrl(page, other))} />)}
+                    <link rel="alternate" hreflang="x-default" href={absolute(pageUrl(page, defaultLocale))} />
+                    <meta property="og:type" content="website" />
+                    <meta property="og:url" content={absolute(pageUrl(page, locale))} />
+                    <meta property="og:site_name" content={practice.siteName} />
+                    <meta property="og:title" content={title} />
+                    <meta property="og:description" content={description} />
+                    <meta property="og:locale" content={text.ogLocale} />
+                    {locales.filter((other) => other !== locale).map((other) => <meta property="og:locale:alternate" content={ui[other].ogLocale} />)}
+                    <meta property="og:image" content={ogImage} />
+                    <meta property="og:image:width" content="1200" />
+                    <meta property="og:image:height" content="630" />
+                    <meta property="og:image:alt" content={text.ogImageAlt} />
+                    <meta name="twitter:card" content="summary_large_image" />
+                    <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData(locale, site))} />
+                </Fragment>
+            ) : (
+                <meta name="robots" content="noindex" />
+            )
+        }
+    </head>
+    <body>
+        <a class="skip-link" href="#content">{text.skipToContent}</a>
+        <Navbar page={page} locale={locale} />
+        <p class="banner"><Icon name="person-digging" /><strong>{text.banner.title}</strong> · {text.banner.text}</p>
+        <slot />
+        <Footer locale={locale} />
+    </body>
+</html>

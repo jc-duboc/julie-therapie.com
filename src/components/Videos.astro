@@ -1,0 +1,55 @@
+---
+import { clipOf } from "../data/clips";
+import { playlists } from "../data/videos.json";
+import { localeOf } from "../i18n/routes";
+import { ui } from "../i18n/ui";
+import Icon from "./Icon.astro";
+
+const locale = localeOf(Astro.url);
+const text = ui[locale];
+const formatDate = new Intl.DateTimeFormat(text.localeTag, { dateStyle: "long", timeZone: "UTC" });
+---
+
+{
+    playlists.map((playlist) => (
+        <section>
+            <h2 id={playlist.slug}>{playlist.title[locale]}</h2>
+            {playlist.description && <p><em>{playlist.description[locale]}</em></p>}
+            <div class="grid grid-3">
+                {playlist.videos.map((video) => ({ ...video, clip: clipOf(video.id) })).map((video) => (
+                    <article class="card video-card">
+                        <button type="button" data-video-id={video.id} data-start={video.clip?.start} data-end={video.clip?.end} aria-label={text.videos.play(video.title)}>
+                            {video.thumbnail && <img src={video.thumbnail} alt="" loading="lazy" />}
+                            <span class="video-play"><Icon name="play" /></span>
+                        </button>
+                        <div class="card-body">
+                            <h3 lang="fr">
+                                <a href={`https://www.youtube.com/watch?v=${video.id}${video.clip?.start ? `&t=${video.clip.start}s` : ""}`} target="_blank" rel="noopener">{video.title}</a>
+                            </h3>
+                            {video.description && <p class="video-description" lang="fr">{video.description}</p>}
+                            <p class="video-date"><time datetime={video.date}>{formatDate.format(new Date(video.date))}</time></p>
+                        </div>
+                    </article>
+                ))}
+            </div>
+        </section>
+    ))
+}
+
+<script>
+    // The YouTube player is loaded only after a click on the thumbnail: no request goes to Google before that.
+    document.querySelectorAll<HTMLButtonElement>("button[data-video-id]").forEach((button) => {
+        button.addEventListener("click", () => {
+            const player = document.createElement("iframe");
+            const { videoId, start, end } = button.dataset;
+            const options = new URLSearchParams({ autoplay: "1", rel: "0", ...(start && { start }), ...(end && { end }) });
+            player.src = `https://www.youtube-nocookie.com/embed/${videoId}?${options}`;
+            player.title = button.getAttribute("aria-label") ?? "YouTube";
+            player.allow = "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share";
+            player.allowFullscreen = true;
+            player.referrerPolicy = "strict-origin-when-cross-origin";
+            button.replaceWith(player);
+            player.focus();
+        });
+    });
+</script>

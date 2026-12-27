@@ -1,0 +1,14 @@
+---
+import PageLink from "./PageLink.astro";
+
+// Row of labels that lead to the Tools page. An item is a label, or [label, section of the Tools page].
+interface Props {
+    items: (string | [string, string])[];
+}
+
+const items = Astro.props.items.map((item) => (typeof item === "string" ? [item, undefined] : item));
+---
+
+<ul class="tags">
+    {items.map(([label, hash]) => <li><PageLink to="tools" hash={hash} class="tag">{label}</PageLink></li>)}
+</ul>

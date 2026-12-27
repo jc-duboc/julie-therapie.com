@@ -1,0 +1,9 @@
+---
+interface Props {
+    columns?: 2 | 3;
+}
+
+const { columns = 2 } = Astro.props;
+---
+
+<div class={`grid grid-${columns}`}><slot /></div>

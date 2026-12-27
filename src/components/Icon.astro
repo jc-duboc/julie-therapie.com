@@ -1,0 +1,19 @@
+---
+import { icons as solid } from "@iconify-json/fa6-solid";
+import { icons as brands } from "@iconify-json/fa6-brands";
+
+// Font Awesome icon drawn inside the page. Brand logos take the "brands:" prefix, e.g. "brands:whatsapp".
+interface Props {
+    name: string;
+}
+
+const { name } = Astro.props;
+const isBrand = name.startsWith("brands:");
+const set = isBrand ? brands : solid;
+const icon = set.icons[isBrand ? name.slice("brands:".length) : name];
+if (!icon) throw new Error(`Unknown icon "${name}". List of icons: https://fontawesome.com/search?ic=free`);
+const width = icon.width ?? set.width ?? 512;
+const height = icon.height ?? set.height ?? 512;
+---
+
+<svg class="icon" viewBox={`0 0 ${width} ${height}`} aria-hidden="true" set:html={icon.body} />

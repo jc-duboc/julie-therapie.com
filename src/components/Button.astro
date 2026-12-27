@@ -1,0 +1,23 @@
+---
+import type { PageId } from "../i18n/routes";
+import PageLink from "./PageLink.astro";
+
+// Button that leads to a page of the site (`to`) or to another website (`href`).
+interface Props {
+    to?: PageId;
+    href?: string;
+    filled?: boolean;
+    small?: boolean;
+}
+
+const { to, href, filled = false, small = false } = Astro.props;
+const className = ["button", filled && "button-filled", small && "button-small"].filter(Boolean).join(" ");
+---
+
+{
+    to ? (
+        <PageLink to={to} class={className}><slot /></PageLink>
+    ) : (
+        <a href={href} class={className} target="_blank" rel="noopener"><slot /></a>
+    )
+}

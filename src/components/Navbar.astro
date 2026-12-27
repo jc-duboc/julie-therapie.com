@@ -1,0 +1,86 @@
+---
+import { practice } from "../data/practice";
+import { pageUrl, type Locale, type PageId } from "../i18n/routes";
+import { ui } from "../i18n/ui";
+import Icon from "./Icon.astro";
+import LanguageSwitcher from "./LanguageSwitcher.astro";
+
+interface Props {
+    page?: PageId;
+    locale: Locale;
+}
+
+const { page, locale } = Astro.props;
+const text = ui[locale];
+const resourcePages: { id: PageId; icon: string; label: string }[] = [
+    { id: "resources", icon: "list", label: text.nav.allResources },
+    { id: "books", icon: "book-open", label: text.nav.books },
+    { id: "videos", icon: "video", label: text.nav.videos },
+    { id: "tools", icon: "toolbox", label: text.nav.tools },
+];
+const inResources = resourcePages.some(({ id }) => id === page);
+const current = (id: PageId) => (id === page ? "page" : undefined);
+---
+
+<header class="navbar">
+    <a class="brand" href={pageUrl("home", locale)}>
+        <img src="/res/img/favicon.png" alt={text.logoAlt} width="40" height="24" />
+        <span>{practice.siteName}</span>
+    </a>
+    <button type="button" class="menu-button" aria-expanded="false" aria-controls="menu" aria-label={text.menu}>
+        <Icon name="bars" />
+    </button>
+    <nav id="menu" aria-label={text.mainNavigation}>
+        <ul class="menu">
+            <li><a href={pageUrl("home", locale)} aria-current={current("home")}>{text.nav.home}</a></li>
+            <li><a href={pageUrl("problems", locale)} aria-current={current("problems")}>{text.nav.problems}</a></li>
+            <li><a href={pageUrl("consultations", locale)} aria-current={current("consultations")}>{text.nav.consultations}</a></li>
+            <li>
+                <details class="dropdown">
+                    <summary class:list={{ active: inResources }}><Icon name="hand-holding-heart" />{text.nav.resources}</summary>
+                    <ul>
+                        {
+                            resourcePages.map(({ id, icon, label }) => (
+                                <li><a href={pageUrl(id, locale)} aria-current={current(id)}><Icon name={icon} />{label}</a></li>
+                            ))
+                        }
+                    </ul>
+                </details>
+            </li>
+            <li><a href={pageUrl("about", locale)} aria-current={current("about")}>{text.nav.about}</a></li>
+            <li class="menu-booking"><a href={pageUrl("booking", locale)} aria-current={current("booking")}>{text.nav.booking}</a></li>
+        </ul>
+        <LanguageSwitcher page={page ?? "home"} locale={locale} />
+    </nav>
+</header>
+
+<script>
+    const header = document.querySelector<HTMLElement>(".navbar")!;
+    const button = header.querySelector<HTMLButtonElement>(".menu-button")!;
+    const dropdown = header.querySelector<HTMLDetailsElement>(".dropdown")!;
+    const menuIsOpen = () => button.getAttribute("aria-expanded") === "true";
+    const setMenu = (open: boolean) => button.setAttribute("aria-expanded", String(open));
+
+    button.addEventListener("click", () => setMenu(!menuIsOpen()));
+
+    // Both menus close on Escape, on a click elsewhere and when the keyboard focus leaves the bar.
+    document.addEventListener("click", ({ target }) => {
+        if (!dropdown.contains(target as Node)) dropdown.open = false;
+        if (!header.contains(target as Node)) setMenu(false);
+    });
+    document.addEventListener("focusin", ({ target }) => {
+        if (header.contains(target as Node)) return;
+        dropdown.open = false;
+        setMenu(false);
+    });
+    document.addEventListener("keydown", ({ key }) => {
+        if (key !== "Escape") return;
+        if (dropdown.open) {
+            dropdown.open = false;
+            dropdown.querySelector("summary")?.focus();
+        } else if (menuIsOpen()) {
+            setMenu(false);
+            button.focus();
+        }
+    });
+</script>

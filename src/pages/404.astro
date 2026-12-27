@@ -1,0 +1,27 @@
+---
+import { practice } from "../data/practice";
+import { defaultLocale, locales, pageUrl } from "../i18n/routes";
+import { ui } from "../i18n/ui";
+import Base from "../layouts/Base.astro";
+
+// GitHub Pages shows this single page for every wrong address, so it speaks all the languages of the site.
+const { title, text } = ui[defaultLocale].notFound;
+---
+
+<Base locale={defaultLocale} title={`${title} – ${practice.siteName}`} description={text}>
+    <main id="content" class="not-found">
+        {
+            locales.map((locale) => {
+                const { title, text, back } = ui[locale].notFound;
+                const Heading = locale === defaultLocale ? "h1" : "h2";
+                return (
+                    <section lang={locale}>
+                        <Heading>{title}</Heading>
+                        <p>{text}</p>
+                        <a class="button" href={pageUrl("home", locale)}>← {back}</a>
+                    </section>
+                );
+            })
+        }
+    </main>
+</Base>

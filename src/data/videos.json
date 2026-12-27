@@ -1,0 +1,94 @@
+{
+    "playlists": [
+        {
+            "id": "PLRzKqfPtmi--QKAkLYo5fBWeuNbjbk4Bb",
+            "slug": "education",
+            "title": {
+                "fr": "Éducation",
+                "en": "Education",
+                "es": "Educación"
+            },
+            "description": {
+                "fr": "Repères sur l’éducation, le développement et la parentalité.",
+                "en": "Guidance on education, child development and parenting.",
+                "es": "Pautas sobre la educación, el desarrollo y la crianza."
+            },
+            "videos": [
+                {
+                    "id": "TgGc8re-kEk",
+                    "title": "A l'enfant",
+                    "date": "2022-03-03",
+                    "description": "Cette vidéo est un hommage à tous les enfants: à ceux que nous avons été, à ceux que nous avons eu, à ceux dont nous avons la charge ... à ceux que nous sommes encore consciemment ou inconsciemment.",
+                    "thumbnail": "/res/img/videos/TgGc8re-kEk.jpg"
+                }
+            ]
+        },
+        {
+            "id": "PLRzKqfPtmi-_YWswZTNrqZLvktJztdQsN",
+            "slug": "incestee",
+            "title": {
+                "fr": "Incestée",
+                "en": "Incestée (surviving incest)",
+                "es": "Incestée (sobrevivir al incesto)"
+            },
+            "description": {
+                "fr": "Témoignages et ressources autour de l’inceste, la mémoire traumatique et la reconstruction.",
+                "en": "Testimonies and resources on incest, traumatic memory and recovery.",
+                "es": "Testimonios y recursos sobre el incesto, la memoria traumática y la reconstrucción personal."
+            },
+            "videos": [
+                {
+                    "id": "PxL8ZlmNijg",
+                    "title": "Inceste : en parler",
+                    "date": "2022-07-03",
+                    "description": "Cette courte vidéo présente l'interview de Julie-Christine Duboc, psychologue, réalisé par Coline Lefèvre, réalisatrice du documentaire Bouche cousue : le silence des victimes de viols et d'agressions sexuelles. Pour accéder à l'intégralit…",
+                    "thumbnail": "/res/img/videos/PxL8ZlmNijg.jpg"
+                },
+                {
+                    "id": "eNq6nFQjWTI",
+                    "title": "Incestée par mon frère",
+                    "date": "2021-12-08",
+                    "description": "Entretien avec Jean-Marc Morandini dans l'émission Crimes et faits divers du 6 décembre 2021",
+                    "thumbnail": "/res/img/videos/eNq6nFQjWTI.jpg"
+                }
+            ]
+        },
+        {
+            "id": "PLRzKqfPtmi-94vh0fnkjBaiB9dhywmoBW",
+            "slug": "coup2point",
+            "title": {
+                "fr": "Coup2point sur les i",
+                "en": "Coup2point sur les i",
+                "es": "Coup2point sur les i"
+            },
+            "description": {
+                "fr": "L’émission de psychologie clinique – échanges, entretiens et participations.",
+                "en": "The clinical psychology programme: discussions, interviews and guest appearances.",
+                "es": "El programa de psicología clínica: conversaciones, entrevistas y participaciones."
+            },
+            "videos": [
+                {
+                    "id": "NpLHS7xTWEQ",
+                    "title": "video Coup2point 16 octobre 2024",
+                    "date": "2024-10-23",
+                    "description": "",
+                    "thumbnail": "/res/img/videos/NpLHS7xTWEQ.jpg"
+                },
+                {
+                    "id": "D4jWTHFITMk",
+                    "title": "Au sujet du (non) remboursement des séances de psychologie",
+                    "date": "2024-10-23",
+                    "description": "Extrait de l'émission Coup2point sur les i du 16 octobre 2024. Qui peut bénéficier du remboursement des consultations psy? Je vous explique tout!",
+                    "thumbnail": "/res/img/videos/D4jWTHFITMk.jpg"
+                },
+                {
+                    "id": "e5B6k_78tLs",
+                    "title": "Coup2Point sur les i  du 29 juin 2022",
+                    "date": "2024-03-24",
+                    "description": "",
+                    "thumbnail": "/res/img/videos/e5B6k_78tLs.jpg"
+                }
+            ]
+        }
+    ]
+}
