@@ -38,7 +38,7 @@ const current = (id: PageId) => (id === page ? "page" : undefined);
             <li><a href={pageUrl("consultations", locale)} aria-current={current("consultations")}>{text.nav.consultations}</a></li>
             <li>
                 <details class="dropdown">
-                    <summary class:list={{ active: inResources }}><Icon name="hand-holding-heart" />{text.nav.resources}</summary>
+                    <summary class:list={{ active: inResources }}>{text.nav.resources}</summary>
                     <ul>
                         {
                             resourcePages.map(({ id, icon, label }) => (

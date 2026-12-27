@@ -363,9 +363,10 @@ main {
 }
 
 .page {
+    --column: 1140px;
     flex: 1;
     display: grid;
-    grid-template-columns: minmax(0, 1140px) 190px;
+    grid-template-columns: minmax(0, var(--column)) 190px;
     justify-content: center;
     gap: 2rem;
     padding-inline: 1.5rem;
@@ -380,6 +381,16 @@ main {
 main > p,
 main > ul:not([class]) {
     max-width: 78ch;
+}
+
+/* On pages of text, the headings, boxes and tables end at the same edge as the text. */
+.text-page {
+    --column: 78ch;
+}
+
+.text-page > main {
+    max-width: var(--column);
+    margin-inline: auto;
 }
 
 .subtitle {
@@ -439,6 +450,10 @@ main > ul:not([class]) {
     background-color: var(--paper);
     border-left: 4px solid var(--resolution-blue);
     border-radius: var(--radius);
+}
+
+.text-page .intro {
+    max-width: none;
 }
 
 .intro > :last-child,

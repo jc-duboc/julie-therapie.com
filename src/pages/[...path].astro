@@ -48,6 +48,9 @@ const components = {
     Videos,
 };
 
+// These pages use a wide column, for their rows of cards. On the others, everything keeps the width of the text.
+const widePages: PageId[] = ["problems", "books", "videos"];
+
 const sections =
     page === "videos"
         ? playlists.map((playlist) => ({ slug: playlist.slug, text: playlist.title[locale] }))
@@ -59,7 +62,7 @@ const sections =
         page === "home" ? (
             <main id="content" class="home"><Content components={components} /></main>
         ) : (
-            <div class="page">
+            <div class:list={["page", { "text-page": !widePages.includes(page) }]}>
                 <main id="content">
                     <h1>{title}</h1>
                     {subtitle && <p class="subtitle">{subtitle}</p>}
