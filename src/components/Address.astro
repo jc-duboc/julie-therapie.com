@@ -1,9 +1,19 @@
 ---
 import { practice } from "../data/practice";
 import { localeOf } from "../i18n/routes";
+import { ui } from "../i18n/ui";
 
+const locale = localeOf(Astro.url);
 const { street, postalCode, city } = practice.address;
-const country = { fr: "", en: ", France", es: ", Francia" }[localeOf(Astro.url)];
+const country = { fr: "", en: ", France", es: ", Francia" }[locale];
+const mapUrl = `${practice.googleMaps}&hl=${locale}`;
 ---
 
-{`${street}, ${postalCode} ${city}${country}`}
+{`${street}, ${postalCode} ${city}${country}`} (<a href={mapUrl} target="_blank" rel="noopener">{ui[locale].mapLink}</a>)
+
+<style>
+    /* The About page shows the address in bold. */
+    a {
+        font-weight: normal;
+    }
+</style>

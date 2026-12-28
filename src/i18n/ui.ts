@@ -30,6 +30,7 @@ const fr = {
     },
     portraitAlt: "Portrait de Julie-Christine Duboc",
     contact: { phone: "Téléphone", sms: "SMS", email: "Email", whatsapp: "WhatsApp" },
+    mapLink: "voir sur Google Maps",
     sessions: { format: "Format", duration: "Durée", price: "Tarif", colon: " :" },
     books: {
         cover: (title: string) => `Couverture du livre ${title}`,
@@ -83,6 +84,7 @@ const en: typeof fr = {
     },
     portraitAlt: "Portrait of Julie-Christine Duboc",
     contact: { phone: "Phone", sms: "Text message", email: "Email", whatsapp: "WhatsApp" },
+    mapLink: "view on Google Maps",
     sessions: { format: "Format", duration: "Length", price: "Fee", colon: ":" },
     books: {
         cover: (title) => `Cover of the book ${title}`,
@@ -136,6 +138,7 @@ const es: typeof fr = {
     },
     portraitAlt: "Retrato de Julie-Christine Duboc",
     contact: { phone: "Teléfono", sms: "SMS", email: "Correo electrónico", whatsapp: "WhatsApp" },
+    mapLink: "ver en Google Maps",
     sessions: { format: "Formato", duration: "Duración", price: "Tarifa", colon: ":" },
     books: {
         cover: (title) => `Portada del libro ${title}`,

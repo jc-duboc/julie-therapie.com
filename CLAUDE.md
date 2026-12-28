@@ -89,7 +89,7 @@ Choix de traduction à conserver :
 | Élément | Fichier |
 |---|---|
 | Textes des pages | `src/content/pages/{fr,en,es}/*.mdx` |
-| Tarifs, durées, téléphone, email, horaires, adresse, SIREN | `src/data/practice.ts` (et `public/llms.txt`) |
+| Tarifs, durées, téléphone, email, horaires, adresse, lien Google Maps, SIREN | `src/data/practice.ts` (et `public/llms.txt`) |
 | Menu, pied de page, libellés | `src/i18n/ui.ts` |
 | Adresses des pages | `src/i18n/routes.ts` |
 | Livres | `src/data/books.ts` |

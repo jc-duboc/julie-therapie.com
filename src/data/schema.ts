@@ -81,7 +81,9 @@ export function structuredData(locale: Locale, site: URL) {
     const business = {
         "@type": "LocalBusiness",
         "@id": absolute("/#cabinet"),
-        name: practice.siteName,
+        // Same name as the Google Business Profile
+        name: practice.name,
+        alternateName: practice.siteName,
         description: text.description,
         url: absolute(pageUrl("home", locale)),
         image: absolute("/res/img/avatar.jpg"),
@@ -106,6 +108,8 @@ export function structuredData(locale: Locale, site: URL) {
             opens: practice.hours.opens,
             closes: practice.hours.closes,
         },
+        hasMap: practice.googleMaps,
+        sameAs: [practice.googleMaps],
         founder: { "@id": personId },
     };
 

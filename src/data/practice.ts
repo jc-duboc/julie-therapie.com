@@ -16,6 +16,8 @@ export const practice = {
     linkedin: "https://www.linkedin.com/in/julie-christine-duboc-9b894a328/",
     youtube: "https://www.youtube.com/@juliechristineduboc",
     instagram: "https://www.instagram.com/juliechristineduboc/",
+    // Google Business Profile
+    googleMaps: "https://www.google.com/maps?cid=2147540158884102335",
     repository: "https://github.com/jc-duboc/julie-therapie.com",
     // Change the text and the values below it together: search engines read the values.
     hours: {
