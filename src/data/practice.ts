@@ -35,7 +35,7 @@ export const practice = {
 // Length and price of each type of session: used by the price table and the session cards.
 export const sessions = {
     verbal: {
-        minutes: 45,
+        minutes: 40,
         euros: 50,
         name: {
             fr: "Psychothérapie classique (verbale)",
@@ -44,7 +44,7 @@ export const sessions = {
         },
     },
     body: {
-        minutes: 45,
+        minutes: 40,
         euros: 50,
         name: { fr: "Thérapie psychocorporelle", en: "Body-oriented therapy", es: "Terapia psicocorporal" },
     },

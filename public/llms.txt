@@ -56,5 +56,5 @@ du paiement par virement.
 - **Localisation :** 4 route de la Haye-le-Comte, Pavillon 3, 27400 Louviers, Haute-Normandie (téléconsultation principalement, présentiel possible au cabinet)
 - **Horaires :** lundi-samedi 9h-21h
 - **Langues :** français, anglais, espagnol
-- **Tarifs :** 50 € (séance 45 min, verbale ou psychocorporelle), 90 € (séance mixte 1h30 ou couple 1h30)
+- **Tarifs :** 50 € (séance 40 min, verbale ou psychocorporelle), 90 € (séance mixte 1h30 ou couple 1h30)
 - **Paiement :** virement bancaire en anticipation, créneau libéré si non payé 72h avant
