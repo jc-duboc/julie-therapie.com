@@ -1,21 +1,34 @@
 ---
-import { formatDuration, formatPrice, sessions } from "../data/practice";
+import { formatDuration, formatPrice, otherLengths, sessions } from "../data/practice";
 import { localeOf } from "../i18n/routes";
 import { ui } from "../i18n/ui";
 
+// Price of each type of session, or of the other lengths on offer.
+interface Props {
+    other?: boolean;
+}
+
+const { other = false } = Astro.props;
 const locale = localeOf(Astro.url);
 const labels = ui[locale].sessions;
+const rows = other
+    ? otherLengths.map((length) => ({ ...length, name: undefined }))
+    : Object.values(sessions).map((session) => ({ ...session, name: session.name[locale] }));
 ---
 
 <table class="price-table">
     <thead>
-        <tr><th scope="col">{labels.format}</th><th scope="col">{labels.duration}</th><th scope="col">{labels.price}</th></tr>
+        <tr>
+            {!other && <th scope="col">{labels.format}</th>}
+            <th scope="col">{labels.duration}</th>
+            <th scope="col">{labels.price}</th>
+        </tr>
     </thead>
     <tbody>
         {
-            Object.values(sessions).map(({ name, minutes, euros }) => (
+            rows.map(({ name, minutes, euros }) => (
                 <tr>
-                    <td>{name[locale]}</td>
+                    {name && <td>{name}</td>}
                     <td>{formatDuration(minutes, locale)}</td>
                     <td class="price">{formatPrice(euros, locale)}</td>
                 </tr>

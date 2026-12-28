@@ -66,6 +66,14 @@ export const sessions = {
 
 export type SessionId = keyof typeof sessions;
 
+// Other lengths on offer, shown in their own table.
+export const otherLengths = [
+    { minutes: 30, euros: 40 },
+    { minutes: 50, euros: 60 },
+    { minutes: 60, euros: 70 },
+    { minutes: 75, euros: 80 },
+];
+
 export function formatPrice(euros: number, locale: Locale): string {
     const region = { fr: "fr-FR", en: "en-GB", es: "es-ES" }[locale];
     return new Intl.NumberFormat(region, { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(euros);

@@ -1,5 +1,5 @@
 import { pageUrl, type Locale } from "../i18n/routes";
-import { practice, sessions } from "./practice";
+import { otherLengths, practice, sessions } from "./practice";
 
 // Structured data (schema.org) read by search engines and AI assistants. Not visible on the pages.
 const texts: Record<Locale, { jobTitle: string; description: string; payment: string; online: string; topics: string[] }> = {
@@ -56,7 +56,7 @@ const texts: Record<Locale, { jobTitle: string; description: string; payment: st
 export function structuredData(locale: Locale, site: URL) {
     const text = texts[locale];
     const absolute = (path: string) => new URL(path, site).href;
-    const prices = Object.values(sessions).map(({ euros }) => euros);
+    const prices = [...Object.values(sessions), ...otherLengths].map(({ euros }) => euros);
     const personId = absolute("/#julie");
 
     const person = {
