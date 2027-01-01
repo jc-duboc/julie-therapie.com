@@ -1,5 +1,4 @@
 ---
-import { practice } from "../data/practice";
 import { localeOf, pageUrl } from "../i18n/routes";
 import { ui } from "../i18n/ui";
 import Icon from "./Icon.astro";
@@ -14,9 +13,6 @@ const locale = localeOf(Astro.url);
 const text = ui[locale];
 const links = [
     { icon: "calendar-check", label: text.nav.booking, href: pageUrl("booking", locale) },
-    { icon: "phone", label: text.contact.phone, href: `tel:${practice.phone.dial}` },
-    { icon: "envelope", label: text.contact.email, href: `mailto:${practice.email}` },
-    { icon: "brands:linkedin", label: "LinkedIn", href: practice.linkedin },
 ];
 ---
 

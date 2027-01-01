@@ -865,11 +865,17 @@ a.tag:hover {
 
 .contact-cards {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1rem;
     margin: 1.5rem 0;
     padding: 0;
     list-style: none;
+}
+
+@media (max-width: 700px) {
+    .contact-cards {
+        grid-template-columns: 1fr;
+    }
 }
 
 .contact-cards a {

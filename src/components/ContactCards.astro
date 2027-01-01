@@ -8,8 +8,7 @@ const locale = localeOf(Astro.url);
 const labels = ui[locale].contact;
 const phone = phoneFor(locale);
 const cards = [
-    { icon: "phone", label: labels.phone, value: phone, href: `tel:${practice.phone.dial}` },
-    { icon: "comment-sms", label: labels.sms, value: phone, href: `sms:${practice.phone.dial}` },
+    { icon: "phone", label: `${labels.phone} / SMS`, value: phone, href: `tel:${practice.phone.dial}` },
     { icon: "envelope", label: labels.email, value: practice.email, href: `mailto:${practice.email}` },
     { icon: "brands:whatsapp", label: labels.whatsapp, value: phone, href: `https://wa.me/${practice.phone.dial.slice(1)}` },
 ];
